@@ -1,0 +1,580 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[left=1.10in,right=0.95in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\DeclareMathOperator{\arsinh}{arsinh}
+
+\title{\textbf{One Amos Bound, Three Consumer Sites:}\\[0.25em]
+\large Unified Calibration-Slack Calculus, Four-Corner Global Slack Floors,\\
+and Standalone Machine-Checked Closure for Lattice Gauge Expansions}
+
+\author{Lluis Eriksson\\[0.2em]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026 \quad(\textsc{ARR-2026-6DP8SDRZ678H9AY9}, Version 2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ratios $\rho_\nu(x) := I_{\nu+1}(x)/I_\nu(x)$ of modified Bessel functions of the first kind govern three distinct consumer sites in two-dimensional lattice gauge expansions: (1)~the weighted Tur\'an surface-expansion sequence $\phi_m$, (2)~Feynman--Hellmann unit-step order-monotonicity of $(\log I_\nu)'$, and (3)~exact $2\mathrm{D}$ $U(1)$ and $SU(2)$ mean plaquettes, plaquette susceptibilities, and Wilson-loop string tensions. Building on Version~1 of \textsc{ARR-2026-6DP8SDRZ678H9AY9}, we establish a self-contained, unconditional, quantitative calculus uniting all three consumer sites through a single algebraic functional---the \emph{calibration slack} $\sigma(\nu,x,r) := (r^{-1}-r) - (2\nu+1)/x$ attached to the Amos upper bound $A(\nu,x) := x/(\nu+\tfrac{1}{2}+\sqrt{(\nu+\tfrac{1}{2})^2+x^2})$. Specifically, we prove five main contributions:
+(i)~the exact rationalized equivalence $\sigma(\nu,x,r) = (A(\nu,x)-r)(1 + (r A(\nu,x))^{-1})$ yields an explicit positive-quadratic identity at Site~1, $\phi_{m+1}-\phi_m = 2\sigma_m^2 + 4(\rho_m+(m-1)/b)\sigma_m + 2(2m+1)/b^2$, proving the quantitative floor $\phi_{m+1}-\phi_m > 2(2m+1)/b^2$ (strict even at the Amos boundary $\sigma_m=0$) and the $N$-step telescoping bound $\phi_{m+N}-\phi_m > 2N(2m+N)/b^2$;
+(ii)~exact algebraic unification of Site~2 and Site~3 via $-\tau_\nu'(\beta) = \rho_\nu'(\beta)/\rho_\nu(\beta) = L_{\nu+1}(\beta)-L_\nu(\beta) = \sigma(\nu,\beta,\rho_\nu(\beta))$, yielding strict positivity of plaquette susceptibilities $\chi_\nu = \rho_\nu\sigma_\nu > 0$, the explicit two-sided string-tension sandwich $\arsinh((\nu+\tfrac{1}{2})/\beta) < -\log U_\nu^*(\beta) < \tau_\nu(\beta) < -\log L_\nu^*(\beta) < \arsinh((\nu+1)/\beta)$, and representation-convexity bounds $0 < \tau_{\nu+1}-\tau_\nu < 1/(\beta\rho_{\nu+1})$;
+(iii)~a self-contained real-order proof ($\nu \ge 0$, $x>0$) of the two-sided Riccati barrier bounds $L_\nu^* < \rho_\nu < U_\nu^* < A_\nu$, discharging Version~1's unproved Amos hypothesis while preserving the reusable abstract \texttt{AmosBound} interface;
+(iv)~a \emph{Four-Corner Global Slack Floor Theorem} proving that $\log(A(\nu,x)-U_\nu^*(x))$ is jointly concave in $(\log(\nu+\tfrac{1}{2}),\log x)$, which certifies continuous positive slack floors across arbitrary compact rectangles $[\nu_1,\nu_2]\times[x_1,x_2]$ from four corner evaluations alone, resolves Version~1's pointwise-vs-continuous coverage gap via a zero-calculus small-$x$ power-series band $x^2 < 2\nu+2$ plus 289 contiguous zero-gap monotone rational boxes on $(0,14]$, and explicitly refutes Version~1's erroneous external diagnostic floor ($2.5\times 10^{-7}$ on $[1,100]\times[0.01,300]$, where $\delta_{100}(0.01) \approx 2.4629\times 10^{-7} < 2.5\times 10^{-7}$); and
+(v)~a standalone zero-Mathlib Lean~4.36.0 formalization of all 34 core algebraic, three-site, Riccati-defect, midpoint log-convexity, finite partial-sum (valid for all $x \neq 0$, resolving Version~1's negative-argument discrepancy), remainder-soundness, and Pythagorean rational-witness theorems (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 \texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-float exact rational Python/SymPy suite (7 suites, 8/8 \texttt{pytest -W error} tests, public MIT repository with green CI).
+\end{abstract}
+
+\noindent\textbf{Keywords:} modified Bessel function ratios; Amos bound; calibration slack; lattice gauge theory; string tension; weighted Tur\'an monotonicity; four-corner concavity; Lean~4 formal verification.
+
+\section{Introduction and Relation to Version~1 and Companion Records}
+\label{sec:intro}
+
+Exact character and surface expansions in two-dimensional lattice gauge theory (2D LGT) reduce fundamental thermodynamic observables to consecutive ratios $\rho_\nu(x) := I_{\nu+1}(x)/I_\nu(x) \in (0,1)$ of modified Bessel functions of the first kind ($x>0$, $\nu \ge 0$). For 2D $U(1)$ Wilson LGT at coupling $\beta>0$, the mean plaquette is $P_{U(1)}(\beta)=\rho_0(\beta)$ and the charge-$q$ string tension is $\alpha_q^{U(1)}(\beta)=-\log(I_q(\beta)/I_0(\beta))=\sum_{n=0}^{q-1}(-\log\rho_n(\beta))$; for 2D $SU(2)$ Wilson LGT, the fundamental plaquette is $P_{SU(2)}(\beta)=\rho_1(\beta)$ and the spin-$j$ string tension ($j\in\frac{1}{2}\N_{\ge 1}$) is $\alpha_j^{SU(2)}(\beta)=\log(2j+1)+\sum_{n=1}^{2j}(-\log\rho_n(\beta))$. Across these expansions, the central analytical inequality is the Amos upper bound \cite{Amos1974,Segura2011,RuizAntolinSegura2016}
+\begin{equation}\label{eq:amos}
+\rho_\nu(x) < A(\nu,x) := \frac{x}{\nu+\tfrac{1}{2}+\sqrt{(\nu+\tfrac{1}{2})^2+x^2}} \qquad (\nu \ge 0,\; x > 0).
+\end{equation}
+
+In Version~1 of \textsc{ARR-2026-6DP8SDRZ678H9AY9}, \eqref{eq:amos} was unified across three previously scattered programme sites---(1)~the surface-expansion $\phi$-monotonicity lemma, (2)~the Feynman--Hellmann unit-step order-monotonicity of $(\log I_\nu)'$, and (3)~the 2D string-tension numerical site---into a single Lean~4 predicate \texttt{AmosBound}, paired with an integer-order power-series interface and a 1206-point 256-bit interval check. While Version~1 cleanly separated epistemic layers, critical audit identified six concrete mathematical and formal gaps:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Unproved Amos hypothesis:} \eqref{eq:amos} remained an unproved external citation, leaving all downstream consumers conditional.
+\item \emph{Missing formalization of Site~3:} the 2D lattice-gauge string-tension site had no formal algebraic consumer theorems, only an unarchived external numerical script (\texttt{exact2d.py}).
+\item \emph{Diagnostic lower-bound error:} the external diagnostic floor $2.5\times 10^{-7}$ quoted in Version~1 on $[1,100]\times[0.01,300]$ is \emph{false} at $(\nu,x)=(100,0.01)$, where $A(100,0.01)-\rho_{100}(0.01) \approx 1/4060200 \approx 2.4629\times 10^{-7} < 2.5\times 10^{-7}$.
+\item \emph{Pointwise-vs-continuous coverage gap:} Version~1's 1206-point grid at $x\in\{0.25,0.50,\dots,14.00\}$ and $\nu\le 20$ missed $(0,0.25)$, all non-grid real points in $(0.25,14]$, and all orders $\nu>20$.
+\item \emph{Section~7 domain discrepancy and implicit $\phi_{m+1}$:} summability was stated for $x\ge 0$ while termwise differentiation invoked a disk $|y|<x+1$ containing negative $y$, and $\phi_{m+1}$ was left implicit in Version~1 Theorem~3.4.
+\item \emph{External unarchived artifacts:} the Lean files, interval scripts, and external comparison script were not self-contained in one audited MIT release.
+\end{enumerate}
+
+Version~2 resolves all six gaps completely and establishes a distinct, quantitative \emph{three-consumer-site calibration-slack theory}. To avoid any duplication with companion records in our programme, we state the exact boundary between sibling papers canonically hosted on \textsc{AIRR.SCIENCE}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \textsc{ARR-2026-17K7KRR6NH9ZVAEJ}~\cite{ErikssonDualBarrier} develops a dual $\psi$-barrier proof and integer-order Lean~4 formalization of the invariant strip $2n+1 < x(\rho_n^{-1}-\rho_n) < 2n+2$ for $n\in\N$.
+\item \textsc{ARR-2026-5PXDYNR2ER89HTQG}~\cite{ErikssonRecurrenceFH} classifies the one-parameter Riccati family $B_{a,\beta}$ across real $\nu\ge 0$ and derives Gegenbauer--Haar Feynman--Hellmann coupling-decay bounds for 2D $U(1)$, 2D $SU(2)$, and 1D $O(N)$ spin chains.
+\item \textsc{ARR-2026-72G1SSCNNG8YDVC2}~\cite{ErikssonWeightedTuran} and \textsc{ARR-2026-1FPFA1TSMY9M3T9S}~\cite{ErikssonVonMises} study the surface-expansion ordering and killed von Mises bridge ratio monotonicity consuming Site~1.
+\item \textbf{This paper (ARR-2026-6DP8SDRZ678H9AY9, v2)} focuses on the \emph{unified calibration-slack architecture across all three consumer sites}: (a)~the new exact positive-quadratic identity for $\phi_{m+1}-\phi_m$ and its $N$-step telescoping floor $2N(2m+N)/b^2$ (Site~1); (b)~the exact algebraic identity $-\tau_\nu'(\beta) = L_{\nu+1}(\beta)-L_\nu(\beta) = \sigma(\nu,\beta,\rho_\nu(\beta))$ unifying Sites~2 and~3 together with explicit $\arsinh$ two-sided string-tension envelopes and representation-convexity bounds; (c)~the Four-Corner Global Slack Floor Theorem via joint log-concavity in $(\log(\nu+\tfrac{1}{2}),\log x)$, closing the continuous coverage gap and refuting Version~1's $(100,0.01)$ diagnostic bound; and (d)~standalone zero-Mathlib Lean~4.36.0 closure of all 34 core theorems (including finite partial-sum identities valid for all $x\neq 0$, the corrected geometric remainder majorant, and zero-gap monotone-box soundness).
+\end{itemize}
+
+\section{Unified Calibration-Slack Engine}
+\label{sec:engine}
+
+Let $F$ be an arbitrary ordered field (in analytic applications, $F=\R$; in Section~\ref{sec:witnesses}, $F$ is instantiated concretely with exact rational witnesses). Throughout, for $\nu \ge 0$ and $x > 0$ we set $a := \nu + \tfrac{1}{2} > 0$ and write $s_0 = \sqrt{a^2+x^2}$ (in the abstract ordered-field layer, any $s > 0$ satisfying $s^2 = a^2 + x^2$).
+
+\begin{definition}[Single Amos interface and calibration slack]
+\label{def:amos-slack}
+For $\nu,x,s,r \in F$ with $\nu \ge 0$, $x>0$, $s>0$, $s^2=(\nu+\tfrac{1}{2})^2+x^2$, define
+\begin{align*}
+A(\nu,x) &:= \frac{x}{(\nu+\tfrac{1}{2}) + s},
+\qquad
+\operatorname{AmosBound}(\nu,x,s,r) :\Longleftrightarrow r < A(\nu,x),\\
+\sigma(\nu,x,r) &:= \left(\frac{1}{r} - r\right) - \frac{2\nu+1}{x}.
+\end{align*}
+\end{definition}
+
+\begin{theorem}[Calibration-slack equivalence and margin transfer]
+\label{thm:engine}
+Under the hypotheses of Definition~\ref{def:amos-slack}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item $0 < A(\nu,x) < 1$ and $A(\nu,x)^{-1} - A(\nu,x) = \dfrac{2\nu+1}{x}$.
+\item For every $r > 0$,
+\begin{equation}\label{eq:slack-rat}
+\sigma(\nu,x,r) = \bigl(A(\nu,x) - r\bigr)\left(1 + \frac{1}{r\,A(\nu,x)}\right).
+\end{equation}
+\item For every $r > 0$, $\operatorname{AmosBound}(\nu,x,s,r) \iff \sigma(\nu,x,r) > 0$.
+\item If $r > 0$ and $\operatorname{AmosBound}(\nu,x,s,r)$, then $r < \dfrac{x}{2\nu+1}$ and
+\begin{equation}\label{eq:slack-gap}
+0 < A(\nu,x) - r < \frac{A(\nu,x)^2}{1 + A(\nu,x)^2}\,\sigma(\nu,x,r).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Positivity of $A(\nu,x)$ is immediate from $x>0$, $a+s>0$; since $s^2 = a^2+x^2 > x^2$ and $s,x>0$, we have $s>x$ and hence $a+s>x$, giving $A(\nu,x)<1$. For the calibration identity, $(a+s)^2 - x^2 = a^2 + 2as + (a^2+x^2) - x^2 = 2a(a+s)$; dividing by $x(a+s)$ yields $\frac{a+s}{x} - \frac{x}{a+s} = \frac{2a}{x} = \frac{2\nu+1}{x}$.
+(ii) Substituting $(2\nu+1)/x = A^{-1} - A$ gives $\sigma = (r^{-1}-A^{-1}) + (A-r) = (A-r)/(rA) + (A-r) = (A-r)(1 + (rA)^{-1})$.
+(iii) Since $r,A>0$, the factor $1+(rA)^{-1} > 0$, so $\sigma > 0 \iff A - r > 0$.
+(iv) From $\sigma>0$ and $r>0$ we get $r^{-1} > (2\nu+1)/x + r > (2\nu+1)/x$, hence $r < x/(2\nu+1)$. Finally, $0<r<A$ implies $rA < A^2$, so $(rA)^{-1} > A^{-2}$ and $1+(rA)^{-1} > 1+A^{-2} = (1+A^2)/A^2$; dividing \eqref{eq:slack-rat} by $1+(rA)^{-1}$ gives \eqref{eq:slack-gap}.
+\end{proof}
+
+\noindent\textbf{Lean~4.36.0 machine check:} Statements (i)--(iv) are formalized polymorphically over any ordered field $F$ in \texttt{OneAmosThreeSites.lean} as declarations~1--7 of Table~\ref{tab:lean-map} (from \texttt{amosRHS\_pos} through \texttt{slack\_gap\_upper\_bound}).
+
+\section{The Three Consumer Sites Through One Calibration Slack}
+\label{sec:sites}
+
+We now derive all three lattice-gauge consumer packages directly from $\sigma(\nu,x,r)$. Every result in this section is purely algebraic in any ordered field $F$ and is formalized in \texttt{OneAmosThreeSites.lean}; Section~\ref{sec:closure} discharges the Bessel recurrence, derivative, and Amos hypotheses unconditionally for all $\nu \ge 0$, $x > 0$.
+
+\subsection{Consumer Site 1: Surface-Expansion \texorpdfstring{$\phi$}{phi}-Monotonicity and Telescoping Floor}
+
+For real $m \ge 1$, $b>0$, and ratios $(R_0,R_1,R_2)$ with $R_0,R_1>0$, define explicitly \emph{both} consecutive surface-expansion quantities (removing Version~1's implicit notation for $\phi_{m+1}$):
+\begin{equation}\label{eq:phi-def}
+\phi_m := \frac{(m-1)/R_0^2 + (m+1)R_1^2}{m},
+\qquad
+\phi_{m+1} := \frac{m/R_1^2 + (m+2)R_2^2}{m+1}.
+\end{equation}
+
+\begin{theorem}[Exact positive-quadratic Site~1 identity and $N$-step telescoping floor]
+\label{thm:site1}
+Let $m \ge 1$, $b > 0$, $R_0 > 0$, $R_1 > 0$, and $R_2 \in F$ satisfy the two Bessel-ratio recurrence relations
+\[
+\frac{1}{R_0} = R_1 + \frac{2m}{b}, \qquad R_2 = \frac{1}{R_1} - \frac{2(m+1)}{b},
+\]
+and let $\sigma_m := \sigma(m,b,R_1) = (R_1^{-1}-R_1) - (2m+1)/b$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Exact quadratic decomposition)}
+\begin{equation}\label{eq:phi-quad}
+\phi_{m+1} - \phi_m = 2\,\sigma_m^2 + 4\!\left(R_1 + \frac{m-1}{b}\right)\sigma_m + \frac{2(2m+1)}{b^2}.
+\end{equation}
+\item \textup{(Quantitative floor under \texttt{AmosBound})} If $\operatorname{AmosBound}(m,b,s,R_1)$ holds, then
+\begin{equation}\label{eq:phi-floor}
+\phi_{m+1} - \phi_m > \frac{2(2m+1)}{b^2} > 0.
+\end{equation}
+\item \textup{(Strictness at the Amos boundary)} Even when $R_1 = A(m,b)$ ($\sigma_m=0$), $\phi_{m+1} - \phi_m = \dfrac{2(2m+1)}{b^2} > 0$.
+\item \textup{(Multi-step telescoping floor)} If a sequence $(\phi_{m+j})_{j=0}^N$ satisfies \eqref{eq:phi-floor} at orders $m+j$ ($0 \le j < N$, $N \ge 1$), then
+\begin{equation}\label{eq:phi-telescope}
+\phi_{m+N} - \phi_m > \frac{2N(2m+N)}{b^2} = \frac{2\bigl((m+N)^2 - m^2\bigr)}{b^2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Writing $u:=R_1$ and substituting $1/R_0 = u + 2m/b$ into $\phi_m$ cancels the denominator $m$:
+\[
+\phi_m = \frac{(m-1)(u^2 + \frac{4m}{b}u + \frac{4m^2}{b^2}) + (m+1)u^2}{m}
+= 2u^2 + \frac{4(m-1)}{b}u + \frac{4m(m-1)}{b^2}.
+\]
+Similarly, substituting $R_2 = u^{-1} - 2(m+1)/b$ into $\phi_{m+1}$ cancels the denominator $m+1$:
+\begin{align*}
+\phi_{m+1} &= \frac{m u^{-2} + (m+2)\bigl(u^{-2} - \tfrac{4(m+1)}{b}u^{-1} + \tfrac{4(m+1)^2}{b^2}\bigr)}{m+1}\\
+&= 2u^{-2} - \frac{4(m+2)}{b}u^{-1} + \frac{4(m+1)(m+2)}{b^2}.
+\end{align*}
+Subtracting gives
+\[
+\phi_{m+1} - \phi_m = 2(u^{-2}-u^2) - \frac{4}{b}\bigl((m-1)u + (m+2)u^{-1}\bigr) + \frac{8(2m+1)}{b^2}.
+\]
+Now substitute $u^{-1} = u + (2m+1)/b + \sigma_m$. Writing
+\begin{align*}
+u^{-2}-u^2 &= \left(\frac{2m+1}{b}+\sigma_m\right)\!\left(2u+\frac{2m+1}{b}+\sigma_m\right),\\
+(m-1)u + (m+2)u^{-1} &= (2m+1)u + (m+2)\left(\frac{2m+1}{b}+\sigma_m\right),
+\end{align*}
+expanding cancels all $u\cdot\frac{2m+1}{b}$ terms and simplifies the $b^{-2}$ coefficient to $\frac{2(2m+1)^2 - 4(m+2)(2m+1) + 8(2m+1)}{b^2} = \frac{2(2m+1)}{b^2}$, yielding \eqref{eq:phi-quad} identically.
+(ii) Under $\operatorname{AmosBound}(m,b,s,R_1)$, Theorem~\ref{thm:engine}(iii) gives $\sigma_m>0$. Since $m\ge 1$, $b>0$, $R_1>0$, we have $2\sigma_m^2 > 0$ and $4(R_1+(m-1)/b)\sigma_m > 0$, leaving \eqref{eq:phi-floor}.
+(iii) Setting $\sigma_m=0$ in \eqref{eq:phi-quad} gives $\phi_{m+1}-\phi_m = 2(2m+1)/b^2 > 0$.
+(iv) Summing $\sum_{j=0}^{N-1} 2(2(m+j)+1) = 4mN + 2N^2 = 2N(2m+N) = 2((m+N)^2-m^2)$ yields \eqref{eq:phi-telescope}.
+\end{proof}
+
+\begin{remark}
+Compared to Version~1's factorization $\delta_\phi = (u+u^{-1}-3/b)\sigma_m + (2m+1)/b^2$ (which required an auxiliary lemma to prove $u+u^{-1}>3/b$), the positive-quadratic form \eqref{eq:phi-quad} makes positivity manifest without any auxiliary inequality, exposes the non-vanishing Amos-boundary gap $2(2m+1)/b^2$, and yields the telescoping lower bound \eqref{eq:phi-telescope} immediately.
+\end{remark}
+
+\subsection{Consumer Site 2: Feynman--Hellmann Unit-Step Log-Derivative Monotonicity}
+
+\begin{theorem}[Exact Site~2 slack identity, bidirectional equivalence, and telescoping]
+\label{thm:site2}
+Let $\nu \ge 0$, $x>0$, $I_0, I_1 > 0$, $I_2 \in F$ satisfy the three-term recurrence $I_0 - I_2 = \frac{2(\nu+1)}{x} I_1$, and set $r_0 := I_1/I_0$, $r_1 := I_2/I_1$, $L_\nu := r_0 + \nu/x$, and $L_{\nu+1} := r_1 + (\nu+1)/x$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item $L_{\nu+1} - L_\nu = \dfrac{1}{x} - (r_0 - r_1) = \sigma(\nu,x,r_0)$ identically (positivity of $I_2$ is not needed).
+\item $r_0 - r_1 < \dfrac{1}{x} \iff L_\nu < L_{\nu+1} \iff \operatorname{AmosBound}(\nu,x,s,r_0)$.
+\item Across $k \ge 1$ consecutive orders, $L_{\nu+k} - L_\nu = \sum_{j=0}^{k-1} \sigma(\nu+j,x,r_j) > 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Dividing $I_0 - I_2 = \frac{2(\nu+1)}{x}I_1$ by $I_1$ yields $r_1 = r_0^{-1} - \frac{2(\nu+1)}{x}$. Hence
+\[
+L_{\nu+1} - L_\nu = \left(r_0^{-1} - \frac{2(\nu+1)}{x} + \frac{\nu+1}{x}\right) - \left(r_0 + \frac{\nu}{x}\right) = (r_0^{-1}-r_0) - \frac{2\nu+1}{x} = \sigma(\nu,x,r_0),
+\]
+and clearly $L_{\nu+1}-L_\nu = 1/x - (r_0-r_1)$. Claim (ii) follows from Theorem~\ref{thm:engine}(iii), and (iii) by telescoping.
+\end{proof}
+
+\subsection{Consumer Site 3: 2D Lattice-Gauge Mean Plaquette, Susceptibility, and String Tension}
+
+Version~1 left Site~3 as an unformalized external numerical script. Here we promote Site~3 to a first-class algebraic and analytic theorem package driven by the \emph{exact same} calibration slack $\sigma$. For a Bessel ratio $\rho_\nu(\beta) = I_{\nu+1}(\beta)/I_\nu(\beta)$ at lattice coupling $\beta > 0$, define the representation-step string tension $\tau_\nu(\beta) := -\log\rho_\nu(\beta)$ and the plaquette susceptibility $\chi_\nu(\beta) := \rho_\nu'(\beta)$. Recall from Section~\ref{sec:closure} that $\rho_\nu$ solves the exact Riccati ODE $\rho_\nu'(\beta) = 1 - \frac{2\nu+1}{\beta}\rho_\nu(\beta) - \rho_\nu(\beta)^2$.
+
+\begin{theorem}[Site~3 plaquette/string-tension calculus and Site~2/Site~3 unification]
+\label{thm:site3}
+Let $\nu \ge 0$, $\beta > 0$, $a := \nu+\tfrac{1}{2}$, and let $r > 0$, $r' \in F$ satisfy the Riccati relation $r' = 1 - \frac{2\nu+1}{\beta}r - r^2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Riccati--slack factorization)} $r' = r\,\sigma(\nu,\beta,r)$ identically. Consequently, under $\operatorname{AmosBound}(\nu,\beta,s,r)$, the plaquette susceptibility is strictly positive ($\chi = r' > 0$) and the negative string-tension derivative satisfies $-\tau' := r'/r = \sigma(\nu,\beta,r) > 0$.
+\item \textup{(Site~2 / Site~3 exact unification)} If in addition $r = I_1/I_0$ and $I_0 - I_2 = \frac{2(\nu+1)}{\beta}I_1$, then
+\begin{equation}\label{eq:site23}
+\frac{r'}{r} = \left(\frac{I_2}{I_1} + \frac{\nu+1}{\beta}\right) - \left(\frac{I_1}{I_0} + \frac{\nu}{\beta}\right) = \sigma(\nu,\beta,r).
+\end{equation}
+In particular, for genuine Bessel ratios, $-\tau_\nu'(\beta) = (\log I_{\nu+1})'(\beta) - (\log I_\nu)'(\beta) = \sigma(\nu,\beta,\rho_\nu(\beta)) > 0$, so every 2D $U(1)$ charge-$q$ string tension $\alpha_q^{U(1)}(\beta) = \sum_{n=0}^{q-1}\tau_n(\beta)$ and every 2D $SU(2)$ spin-$j$ string tension $\alpha_j^{SU(2)}(\beta) = \log(2j+1) + \sum_{n=1}^{2j}\tau_n(\beta)$ is strictly decreasing in $\beta$ with exact derivative $-\sum \sigma_n(\beta)$.
+\item \textup{(Exact $\arsinh$ and four-barrier string-tension sandwich)} Let
+\begin{align*}
+V_\nu(\beta) &:= \frac{\beta}{\nu+1+\sqrt{(\nu+1)^2+\beta^2}},
+\qquad
+L_\nu^*(\beta) := \frac{\beta}{a+\sqrt{(a+1)^2+\beta^2}},\\
+U_\nu^*(\beta) &:= \frac{\beta}{a+\sqrt{a(a+1)+\beta^2}}.
+\end{align*}
+Then $V_\nu(\beta) < L_\nu^*(\beta) < U_\nu^*(\beta) < A(\nu,\beta)$ holds strictly for all $\nu \ge 0$, $\beta > 0$, and $-\log A(\nu,\beta) = \arsinh((\nu+\tfrac{1}{2})/\beta)$, $-\log V_\nu(\beta) = \arsinh((\nu+1)/\beta)$. Combined with Section~\ref{sec:closure}'s unconditional bounds $L_\nu^* < \rho_\nu < U_\nu^*$, every representation-step string tension obeys the explicit two-sided sandwich
+\begin{equation}\label{eq:tau-sandwich}
+\arsinh\!\left(\frac{\nu+\tfrac{1}{2}}{\beta}\right) < -\log U_\nu^*(\beta) < \tau_\nu(\beta) < -\log L_\nu^*(\beta) < \arsinh\!\left(\frac{\nu+1}{\beta}\right).
+\end{equation}
+\item \textup{(Representation convexity)} Under the two-sided unit-step strip $0 < \rho_\nu(\beta) - \rho_{\nu+1}(\beta) < 1/\beta$, the ratio $\rho_\nu/\rho_{\nu+1}$ satisfies $1 < \rho_\nu(\beta)/\rho_{\nu+1}(\beta) < 1 + (\beta\rho_{\nu+1}(\beta))^{-1}$, hence using $\log(1+t) < t$ ($t>0$),
+\begin{equation}\label{eq:tau-convex}
+0 < \tau_{\nu+1}(\beta) - \tau_\nu(\beta) = \log\frac{\rho_\nu(\beta)}{\rho_{\nu+1}(\beta)} < \frac{1}{\beta\,\rho_{\nu+1}(\beta)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Expanding $r\sigma(\nu,\beta,r) = r(r^{-1}-r-(2\nu+1)/\beta) = 1 - \frac{2\nu+1}{\beta}r - r^2 = r'$ proves the identity; positivity under \texttt{AmosBound} follows from Theorem~\ref{thm:engine}(iii).
+(ii) Immediate by combining (i) with Theorem~\ref{thm:site2}(i).
+(iii) Write $s_V = \sqrt{(a+\tfrac{1}{2})^2+\beta^2}$, $s_L = \sqrt{(a+1)^2+\beta^2}$, $s_U = \sqrt{a(a+1)+\beta^2}$, $s_A = \sqrt{a^2+\beta^2}$. Clearly $s_A < s_U < s_L$, giving $L_\nu^* < U_\nu^* < A_\nu$. For $V_\nu < L_\nu^*$, we need $a + s_L < (a+\tfrac{1}{2}) + s_V$, i.e., $s_L - s_V < \tfrac{1}{2}$. Since $s_L > a+1$ and $s_V > a+\tfrac{1}{2}$, we have $s_L + s_V > 2a + \tfrac{3}{2}$, whence
+\[
+s_L - s_V = \frac{s_L^2 - s_V^2}{s_L + s_V} = \frac{\tfrac{1}{2}(2a+\tfrac{3}{2})}{s_L + s_V} < \frac{1}{2}.
+\]
+Furthermore, $\sinh(-\log A) = \frac{1}{2}(A^{-1}-A) = \frac{a}{\beta}$ by Theorem~\ref{thm:engine}(i), so $-\log A(\nu,\beta) = \arsinh(a/\beta)$, and identically $-\log V_\nu(\beta) = \arsinh((a+\tfrac{1}{2})/\beta) = \arsinh((\nu+1)/\beta)$. Taking $-\log$ reverses the strict ordering $V_\nu < L_\nu^* < \rho_\nu < U_\nu^* < A_\nu$ and yields \eqref{eq:tau-sandwich}.
+(iv) Dividing $0 < r_0 - r_1 < 1/\beta$ by $r_1 > 0$ gives $1 < r_0/r_1 < 1 + 1/(\beta r_1)$; applying $\log$ and $\log(1+t)<t$ for $t>0$ gives \eqref{eq:tau-convex}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact Site~3 lattice-gauge observables and two-sided string-tension sandwich \eqref{eq:tau-sandwich} for 2D $U(1)$ ($n=0$) and 2D $SU(2)$ ($n=1$), verified to $>35$ decimal digits in pure-integer 256-bit rational arithmetic (\texttt{src/exact\_verify.py}).}
+\label{tab:site3}
+\small
+\begin{tabular}{@{}ccrrrrrrr@{}}
+\toprule
+$n$ & $\beta$ & $\rho_n(\beta)$ & $\sigma_n(\beta)$ & $\chi_n(\beta)$ & $\arsinh(\frac{n+1/2}{\beta})$ & $-\log U_n^*$ & $\tau_n(\beta)$ & $-\log L_n^*$ \\
+\midrule
+0 & $1/2$ & 0.242500 & 1.881218 & 0.456195 & 0.881374 & 1.098612 & 1.416755 & 1.426062 \\
+0 & $1$   & 0.446390 & 0.793804 & 0.354346 & 0.481212 & 0.600415 & 0.806562 & 0.834115 \\
+0 & $2$   & 0.697775 & 0.235353 & 0.164223 & 0.247466 & 0.292464 & 0.359859 & 0.405465 \\
+0 & $4$   & 0.863523 & 0.044525 & 0.038448 & 0.124677 & 0.138169 & 0.146735 & 0.176472 \\
+0 & $10$  & 0.948600 & 0.005586 & 0.005298 & 0.049979 & 0.052349 & 0.052768 & 0.059388 \\
+\midrule
+1 & $1/2$ & 0.123718 & 1.959185 & 0.242386 & 1.818446 & 1.945910 & 2.089751 & 2.091743 \\
+1 & $1$   & 0.240194 & 0.923112 & 0.221726 & 1.194763 & 1.302763 & 1.426309 & 1.433317 \\
+1 & $2$   & 0.433127 & 0.375662 & 0.162710 & 0.693147 & 0.761712 & 0.836723 & 0.854748 \\
+1 & $4$   & 0.658047 & 0.111600 & 0.073438 & 0.366725 & 0.396104 & 0.418479 & 0.440992 \\
+1 & $10$  & 0.854185 & 0.016521 & 0.014112 & 0.149443 & 0.155787 & 0.157607 & 0.166172 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pythagorean Non-Vacuity Witnesses Across All Three Sites}
+\label{sec:witnesses}
+
+In \texttt{OneAmosThreeSites.lean}, the abstract ordered-field theorems of Sections~\ref{sec:engine}--\ref{sec:sites} are instantiated simultaneously across all three consumer sites at two concrete Pythagorean calibration points (valid in \emph{every} ordered field $F$, proved as \texttt{witness\_nu1\_x2\_all\_three\_sites} and \texttt{witness\_nu3\_x12\_all\_three\_sites}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Witness 1:} $\nu=1$ ($a=\tfrac{3}{2}$), $x=2$, $s=\sqrt{\tfrac{9}{4}+4}=\tfrac{5}{2}$, $A(1,2)=\tfrac{1}{2}$, witness ratio $r=\tfrac{2}{5} < \tfrac{1}{2}$, yielding $\sigma = \tfrac{3}{5}$, $R_0 = \tfrac{5}{7}$, $R_2 = \tfrac{1}{2}$, Site~1 values $\phi_1 = \tfrac{8}{25} < \tfrac{7}{2} = \phi_2$ with exact gap $\phi_2 - \phi_1 = \tfrac{159}{50} = 2(\tfrac{3}{5})^2 + 4(\tfrac{2}{5})(\tfrac{3}{5}) + \tfrac{2\cdot 3}{4}$, Site~2 step $L_2 - L_1 = \tfrac{3}{5} = \sigma$, and Site~3 susceptibility $\chi = r\sigma = \tfrac{6}{25}$.
+\item \textbf{Witness 2:} $\nu=3$ ($a=\tfrac{7}{2}$), $x=12$, $s=\sqrt{\tfrac{49}{4}+144}=\tfrac{25}{2}$, $A(3,12)=\tfrac{3}{4}$, witness ratio $r=\tfrac{7}{10} < \tfrac{3}{4}$, yielding $\sigma = \tfrac{61}{420}$, $R_0 = \tfrac{5}{6}$, $R_2 = \tfrac{16}{21}$, Site~1 values $\phi_3 = \tfrac{121}{75} < \tfrac{995}{441} = \phi_4$ with exact gap $\phi_4 - \phi_3 = \tfrac{7088}{11025}$, Site~2 step $L_4 - L_3 = \tfrac{61}{420} = \sigma$, and Site~3 susceptibility $\chi = \tfrac{61}{600}$.
+\end{enumerate}
+
+\section{Self-Contained Unconditional Closure for Real Orders \texorpdfstring{$\nu \ge 0$}{nu >= 0}}
+\label{sec:closure}
+
+To discharge Version~1's unproved Amos hypothesis while keeping this paper fully self-contained (see~\cite{ErikssonDualBarrier} for the dual $\psi$-barrier integer-order formalization and~\cite{ErikssonRecurrenceFH} for the complete $B_{a,\beta}$ classification), we give a compact, completely self-contained proof of $V_\nu < L_\nu^* < \rho_\nu < U_\nu^* < A_\nu$ for all real $\nu \ge 0$ and all $x > 0$.
+
+For real $\nu \ge 0$ and $x > 0$, define $I_\nu(x) := \sum_{k=0}^\infty \frac{(x/2)^{\nu+2k}}{k!\,\Gamma(\nu+1+k)}$. Since $\Gamma(\nu+1+k) = (\nu+1)_k\,\Gamma(\nu+1) \ge k!\,\Gamma(\nu+1)$, the series converges absolutely and uniformly on compact subsets of $(0,\infty)$, is $C^\infty$ and strictly positive, and satisfies the exact identities (proved termwise in \cite[10.29]{DLMF}, and formalized at finite partial-sum level for integer orders in Section~\ref{sec:series}):
+\[
+I_{\nu-1}(x) - I_{\nu+1}(x) = \frac{2\nu}{x} I_\nu(x),
+\qquad
+I_\nu'(x) = I_{\nu+1}(x) + \frac{\nu}{x} I_\nu(x) = I_{\nu-1}(x) - \frac{\nu}{x} I_\nu(x).
+\]
+Differentiating $\rho_\nu(x) = I_{\nu+1}(x)/I_\nu(x)$ gives the exact Riccati equation
+\begin{equation}\label{eq:riccati}
+\rho_\nu'(x) = \frac{I_{\nu+1}' I_\nu - I_{\nu+1} I_\nu'}{I_\nu^2} = 1 - \frac{2\nu+1}{x}\,\rho_\nu(x) - \rho_\nu(x)^2 = 1 - \frac{2a}{x}\,\rho_\nu(x) - \rho_\nu(x)^2,
+\end{equation}
+where $a := \nu+\tfrac{1}{2} \ge \tfrac{1}{2}$.
+
+\begin{lemma}[Exact small-argument initialization]
+\label{lem:small-x}
+For every real $\nu \ge 0$ and every $x > 0$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Global series upper bound)} $\rho_\nu(x) < \dfrac{x}{2(\nu+1)}$.
+\item \textup{(Small-$x$ Riccati sandwich)} There exists $\varepsilon_\nu > 0$ such that $L_\nu^*(x) < \rho_\nu(x) < U_\nu^*(x)$ for all $x \in (0, \varepsilon_\nu)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For every $k \ge 0$, $\Gamma(\nu+2+k) = (\nu+1+k)\Gamma(\nu+1+k) \ge (\nu+1)\Gamma(\nu+1+k)$, with strict inequality for every $k \ge 1$. Summing positive terms gives $I_{\nu+1}(x) = \frac{x}{2}\sum_{k=0}^\infty \frac{(x/2)^{\nu+2k}}{k!\,\Gamma(\nu+2+k)} < \frac{x}{2(\nu+1)} I_\nu(x)$.
+(ii) Expanding the convergent series near $x=0$ yields
+\[
+\rho_\nu(x) = \frac{x}{2(\nu+1)}\left(1 - \frac{x^2}{4(\nu+1)(\nu+2)} + O(x^4)\right) = \frac{x}{2a+1} - \frac{x^3}{(2a+1)^2(2a+3)} + O(x^5).
+\]
+Meanwhile, for $U_\nu^*(x) = x/(a + \sqrt{a(a+1)+x^2})$, as $x\to 0^+$ we have $a + \sqrt{a(a+1)} < a + (a + \tfrac{1}{2}) = 2a + \tfrac{1}{2} < 2a + 1$, so $U_\nu^*(x)/x \to (a+\sqrt{a(a+1)})^{-1} > (2a+1)^{-1} = \lim_{x\to 0^+}\rho_\nu(x)/x$. For $L_\nu^*(x) = x/(a + \sqrt{(a+1)^2+x^2})$, expanding $\sqrt{(a+1)^2+x^2} = (a+1) + \frac{x^2}{2(a+1)} + O(x^4)$ yields
+\[
+L_\nu^*(x) = \frac{x}{2a+1} - \frac{x^3}{2(a+1)(2a+1)^2} + O(x^5).
+\]
+Since $2a+3 > 2a+2 = 2(a+1) > 0$, we have $\frac{1}{(2a+1)^2(2a+3)} < \frac{1}{2(a+1)(2a+1)^2}$, so $\rho_\nu(x) - L_\nu^*(x) = \frac{x^3}{2(a+1)(2a+1)^2(2a+3)} + O(x^5) > 0$ for all sufficiently small $x>0$.
+\end{proof}
+
+\begin{theorem}[Unconditional real-order Amos--Segura sandwich]
+\label{thm:unconditional}
+For every real $\nu \ge 0$ and every $x > 0$,
+\begin{equation}\label{eq:five-chain}
+V_\nu(x) < L_\nu^*(x) < \rho_\nu(x) < U_\nu^*(x) < A(\nu,x).
+\end{equation}
+In particular, $\operatorname{AmosBound}(\nu,x,s_0,\rho_\nu(x))$ holds unconditionally on $[0,\infty)\times(0,\infty)$, as does the two-sided unit-step strip $0 < \rho_\nu(x) - \rho_{\nu+1}(x) < 1/x$.
+\end{theorem}
+\begin{proof}
+Let $a = \nu+\tfrac{1}{2} > 0$, $S_1 = \sqrt{a(a+1)+x^2}$, and $S_2 = \sqrt{(a+1)^2+x^2}$. Direct differentiation of $B(x) = x/(a+\sqrt{\beta^2+x^2})$ gives $B'(x) = (a S + \beta^2)/(S(a+S)^2)$. Subtracting the Riccati right-hand side $1 - \frac{2a}{x}B - B^2$ (algebraically machine-checked in Lean~4.36.0 as \texttt{riccati\_defect\_Ustar\_pos} and \texttt{riccati\_defect\_Lstar\_neg}) yields
+\[
+(U_\nu^*)'(x) - \left(1 - \frac{2a}{x}U_\nu^* - (U_\nu^*)^2\right) = \frac{a(a+1)}{S_1(a+S_1)^2} > 0,
+\]
+\[
+(L_\nu^*)'(x) - \left(1 - \frac{2a}{x}L_\nu^* - (L_\nu^*)^2\right) = -\frac{(a+1)\bigl(S_2 - (a+1)\bigr)}{S_2(a+S_2)^2} < 0.
+\]
+Suppose for contradiction that $\{x>0 : \rho_\nu(x) \ge U_\nu^*(x)\}$ is non-empty, and let $c > 0$ be its infimum. By Lemma~\ref{lem:small-x}(ii), $c \ge \varepsilon_\nu > 0$, and by continuity $\rho_\nu(c) = U_\nu^*(c)$ with $\rho_\nu(x) < U_\nu^*(x)$ for all $x \in (0,c)$. Hence $\rho_\nu'(c) \ge (U_\nu^*)'(c)$. Yet \eqref{eq:riccati} and the strict positivity of the $U_\nu^*$ defect give $\rho_\nu'(c) = 1 - \frac{2a}{c}U_\nu^*(c) - U_\nu^*(c)^2 < (U_\nu^*)'(c)$, contradiction. The identical first-touch argument using the strictly negative $L_\nu^*$ defect proves $\rho_\nu(x) > L_\nu^*(x)$ for all $x>0$. Together with $V_\nu < L_\nu^*$ and $U_\nu^* < A_\nu$ from Theorem~\ref{thm:site3}(iii), this proves \eqref{eq:five-chain}. Finally, $\rho_\nu > V_\nu$ is equivalent to $\rho_\nu^{-1}-\rho_\nu < 2(\nu+1)/x$, i.e., $\rho_{\nu+1} = \rho_\nu^{-1} - 2(\nu+1)/x < \rho_\nu$, giving $0 < \rho_\nu - \rho_{\nu+1}$, while $\rho_\nu < A_\nu$ gives $\rho_\nu - \rho_{\nu+1} < 1/x$ by Theorem~\ref{thm:site2}(ii).
+\end{proof}
+
+\section{Four-Corner Global Slack Floors, Continuous Certification, and Refutation of Version~1's Diagnostic Bound}
+\label{sec:slack}
+
+We now resolve BOTH Version~1's pointwise-vs-continuous coverage gap and its erroneous external diagnostic lower bound $2.5\times 10^{-7}$ by proving an exact structural theorem for the Amos slack $\delta_\nu(x) := A(\nu,x) - \rho_\nu(x)$.
+
+\begin{theorem}[Global closed-form slack envelope and Four-Corner Minimum Theorem]
+\label{thm:four-corner}
+For every real $\nu \ge 0$ and every $x > 0$, let $a = \nu+\tfrac{1}{2}$, $S_0 = \sqrt{a^2+x^2}$, and $S_1 = \sqrt{a(a+1)+x^2}$, and define
+\begin{equation}\label{eq:flb}
+f_{\mathrm{lb}}(\nu,x) := A(\nu,x) - U_\nu^*(x) = \frac{a\,x}{(a+S_0)(a+S_1)(S_0+S_1)} > 0.
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Global lower bound and zero-calculus small-$x$ enhancement)} For all $\nu\ge 0$ and $x>0$, $\delta_\nu(x) > f_{\mathrm{lb}}(\nu,x) > 0$. Moreover, on the entire unbounded small-argument band $0 < x < \sqrt{2\nu+2}$ (which contains $(0,\sqrt{2})$ for every $\nu \ge 0$), Lemma~\ref{lem:small-x}(i) alone---with no ODE or Riccati barrier---yields
+\begin{equation}\label{eq:small-x-slack}
+\delta_\nu(x) > A(\nu,x) - \frac{x}{2\nu+2} = \frac{x\,\bigl((2\nu+2)-x^2\bigr)}{(2\nu+2)(a+S_0)(a+1+S_0)} > 0.
+\end{equation}
+\item \textup{(Joint log-concavity in $(\log a, \log x)$)} The map $(u,v) \mapsto \log f_{\mathrm{lb}}(e^u-\tfrac{1}{2}, e^v)$ is jointly concave on $\R^2$.
+\item \textup{(Four-Corner Global Slack Floor)} On \emph{every} compact rectangle $[\nu_1,\nu_2]\times[x_1,x_2] \subset [0,\infty)\times(0,\infty)$,
+\begin{equation}\label{eq:four-corner}
+\inf_{(\nu,x)\in[\nu_1,\nu_2]\times[x_1,x_2]} \delta_\nu(x)
+\;>\; \min_{(\nu,x)\in\{\nu_1,\nu_2\}\times\{x_1,x_2\}} f_{\mathrm{lb}}(\nu,x) \;>\; 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Rationalizing $A - U_\nu^* = \frac{x(S_1-S_0)}{(a+S_0)(a+S_1)}$ via $S_1^2 - S_0^2 = a$ gives \eqref{eq:flb}; $\delta_\nu > f_{\mathrm{lb}}$ follows from Theorem~\ref{thm:unconditional}. Similarly, rationalizing $A - \frac{x}{2\nu+2} = \frac{x((a+1)-S_0)}{(2\nu+2)(a+S_0)}$ via $(a+1)^2 - S_0^2 = 2a+1-x^2 = (2\nu+2)-x^2$ gives \eqref{eq:small-x-slack} (formalized as \texttt{slack\_lower\_envelope\_identity} and \texttt{small\_x\_series\_slack\_identity}).
+(ii) Set $a = e^u$, $x = e^v$. Recall that if $p,q:\R^2\to(0,\infty)$ are continuous and midpoint log-convex ($p(\tfrac{z_1+z_2}{2})^2 \le p(z_1)p(z_2)$), then by Cauchy--Schwarz (formalized in Lean~4 as \texttt{cauchy\_schwarz\_log\_convexity\_core}),
+\begin{align*}
+\bigl(p(\tfrac{z_1+z_2}{2}) + q(\tfrac{z_1+z_2}{2})\bigr)^2
+&\le \bigl(\sqrt{p(z_1)p(z_2)} + \sqrt{q(z_1)q(z_2)}\bigr)^2\\
+&\le \bigl(p(z_1)+q(z_1)\bigr)\bigl(p(z_2)+q(z_2)\bigr),
+\end{align*}
+so $p+q$ is log-convex, as is $p^\alpha$ for any $\alpha>0$. Since every exponential $e^{\alpha u+\beta v}$ is log-affine (hence log-convex), both $e^{2u}+e^{2v}$ and $e^{2u}+e^u+e^{2v}$ are jointly log-convex in $(u,v)$, hence so are their square roots $S_0 = (e^{2u}+e^{2v})^{1/2}$ and $S_1 = (e^{2u}+e^u+e^{2v})^{1/2}$. Therefore each denominator factor $e^u+S_0$, $e^u+S_1$, and $S_0+S_1$ is jointly log-convex in $(u,v)$, and their product $D(u,v) = (e^u+S_0)(e^u+S_1)(S_0+S_1)$ has a jointly convex logarithm $\log D(u,v)$. Thus $\log f_{\mathrm{lb}}(e^u-\tfrac{1}{2}, e^v) = u + v - \log D(u,v)$ is jointly concave on $\R^2$.
+(iii) The rectangle $[\nu_1,\nu_2]\times[x_1,x_2]$ maps bijectively under $(\nu,x)\mapsto(\log(\nu+\tfrac{1}{2}),\log x)$ onto the compact convex rectangle $R = [\log(\nu_1+\tfrac{1}{2}),\log(\nu_2+\tfrac{1}{2})]\times[\log x_1,\log x_2] \subset \R^2$. Every concave function on a compact convex polygon attains its minimum at an extreme point (one of the four vertices of $R$), giving \eqref{eq:four-corner}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_slack_regimes.pdf}
+\caption{(a) Two vanishing regimes of the Amos slack $\delta_\nu(x) = A(\nu,x)-\rho_\nu(x)$ across $x \in [0.01,300]$: small-$x$/large-$\nu$ decay $\sim x/((2\nu+1)(2\nu+2))$ and large-$x$/small-$\nu$ decay $\sim (2\nu+1)/(4x^2)$, together with the closed-form lower envelope $f_{\mathrm{lb}}(\nu,x)$ and the refuted Version~1 diagnostic threshold $2.5\times 10^{-7}$ lying above $\delta_{100}(0.01) \approx 2.4629\times 10^{-7}$. (b) Site~3 two-sided string-tension sandwich \eqref{eq:tau-sandwich} for 2D $U(1)$ ($n=0$) and 2D $SU(2)$ ($n=1$).}
+\label{fig:slack}
+\end{figure}
+
+\begin{remark}[Two vanishing regimes and explicit refutation of Version~1's diagnostic bound]
+\label{rem:v1-refutation}
+As illustrated in Figure~\ref{fig:slack}(a) and Table~\ref{tab:corners}, the Amos slack $\delta_\nu(x)$ vanishes in \emph{two} opposite corners of the $(\nu,x)$-quadrant:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Large-$x$, small-$\nu$ regime:} $f_{\mathrm{lb}}(\nu,x) \sim \frac{2\nu+1}{4x^2}$ as $x\to\infty$, capturing $>99.5\%$ of the true slack at $(0,300)$ ($f_{\mathrm{lb}}(0,300) = 2.7685\times 10^{-6}$ vs.\ $\delta_0(300) = 2.782430724\times 10^{-6}$, reproducing Version~1's 1206-point grid floor to ten significant digits).
+\item \emph{Small-$x$, large-$\nu$ regime:} $\delta_\nu(x) \sim \frac{x}{(2\nu+1)(2\nu+2)}$ as $x\to 0^+$ (with $f_{\mathrm{lb}}(\nu,x) \sim \frac{x}{8(\nu+1/2)^2}$).
+\end{itemize}
+Version~1 quoted an unarchived diagnostic lower bound of $2.5\times 10^{-7}$ on $[1,100]\times[0.01,300]$. Our pure-integer 256-bit rational enclosure (\texttt{src/exact\_verify.py}, Suite~3) proves rigorously that at the upper-left corner $(\nu,x)=(100, 1/100)$,
+\[
+2.462932829\times 10^{-7} < \delta_{100}(1/100) < 2.462932831\times 10^{-7} < 2.5\times 10^{-7},
+\]
+explicitly refuting Version~1's quoted diagnostic figure. Replacing it with Theorem~\ref{thm:four-corner}(iii) yields the provable continuous floor $\inf_{[1,100]\times[0.01,300]}\delta_\nu(x) > f_{\mathrm{lb}}(100, 1/100) = 1.231473963\times 10^{-7}$ over the \emph{entire} continuous rectangle.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Four-corner continuous slack certification across all three benchmark rectangles using pure-integer 256-bit rational enclosures (zero floats). Bold entries denote the global minimum corner of $f_{\mathrm{lb}}$ certifying the entire continuous rectangle via Theorem~\ref{thm:four-corner}(iii).}
+\label{tab:corners}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Rectangle $[\nu_1,\nu_2]\times[x_1,x_2]$ & $(\nu,x)$ & $f_{\mathrm{lb}}(\nu,x)$ & True $\delta_\nu(x)$ (256-bit) & Role \\
+\midrule
+Bulk $[0,20]\times[0.25,14]$ & $(0, 0.25)$ & $5.767339\times 10^{-2}$ & $1.120345\times 10^{-1}$ & interior-large \\
+ & $(0, 14)$ & $1.184630\times 10^{-3}$ & $1.326881\times 10^{-3}$ & large-$x$ corner \\
+ & \textbf{$(20, 0.25)$} & $\mathbf{7.258973\times 10^{-5}}$ & $\mathbf{1.451546\times 10^{-4}}$ & \textbf{bulk floor} \\
+ & $(20, 14)$ & $2.765895\times 10^{-3}$ & $5.122856\times 10^{-3}$ & upper-right \\
+\midrule
+Wide $[0,5]\times[20,300]$ & $(0, 20)$ & $5.937886\times 10^{-4}$ & $6.419433\times 10^{-4}$ & left-bottom \\
+ & \textbf{$(0, 300)$} & $\mathbf{2.768519\times 10^{-6}}$ & $\mathbf{2.782431\times 10^{-6}}$ & \textbf{wide floor (v1)} \\
+ & $(5, 20)$ & $3.818827\times 10^{-3}$ & $5.082532\times 10^{-3}$ & left-top \\
+ & $(5, 300)$ & $2.944926\times 10^{-5}$ & $3.009038\times 10^{-5}$ & right-top \\
+\midrule
+Diag.\ $[1,100]\times[0.01,300]$ & $(1, 0.01)$ & $4.233737\times 10^{-4}$ & $8.333067\times 10^{-4}$ & left-bottom \\
+ & $(1, 300)$ & $8.250210\times 10^{-6}$ & $8.319305\times 10^{-6}$ & right-bottom \\
+ & \textbf{$(100, 0.01)$} & $\mathbf{1.231474\times 10^{-7}}$ & $\mathbf{2.462933\times 10^{-7}}$ & \textbf{refutes $2.5\!\times\!10^{-7}$} \\
+ & $(100, 300)$ & $2.739872\times 10^{-4}$ & $3.621576\times 10^{-4}$ & right-top \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent zero-gap monotone-box certificate on $(0,14]$.}
+In addition to Theorem~\ref{thm:four-corner}'s global analytic proof, we also upgrade Version~1's pointwise grid witness into an independent \emph{zero-gap continuous rational box certificate} covering the entire surface-track interval $x \in (0,14]$ for physical integer orders $n \in \{0,1,2,3,4,5\}$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item On $(0, x_{\mathrm{start}}]$ with $x_{\mathrm{start}} = 1$ ($n=0$) and $x_{\mathrm{start}} = \lfloor\sqrt{2n+1}\rfloor$ ($n \ge 1$), we have $x_{\mathrm{start}}^2 < 2n+2$, so \eqref{eq:small-x-slack} certifies every real $x \in (0, x_{\mathrm{start}}]$ with zero computation.
+\item On $[x_{\mathrm{start}}, 14]$, since both $x \mapsto A(n,x)$ and $x \mapsto \rho_n(x)$ are strictly increasing (Theorem~\ref{thm:site3}(i)), every real $x \in [x_L, x_R]$ satisfies $A(n,x) - \rho_n(x) \ge A_{\mathrm{lo}}(n,x_L) - \rho_{\mathrm{hi}}(n,x_R)$ (formalized in Lean~4 as \texttt{monotone\_interval\_box\_soundness}). Suite~4 of \texttt{src/exact\_verify.py} partitions $[x_{\mathrm{start}}, 14]$ into 289 contiguous rational boxes (including 52 uniform $h=1/4$ boxes each for $n=0$ and $n=1$) and certifies $A_{\mathrm{lo}}(n,x_L) > \rho_{\mathrm{hi}}(n,x_R)$ strictly on every box in exact pure-integer rational arithmetic.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_three_sites_architecture.pdf}
+\caption{(a) Consumer Site~1: exact surface-expansion increment $\phi_{m+1}(b)-\phi_m(b)$ (solid) strictly exceeding the Amos-boundary quadratic floor $2(2m+1)/b^2$ (dashed) for $m=1,2,3,5$. (b) Consumer Sites~2 and~3 unified: the single calibration slack $\sigma_n(\beta) = L_{n+1}(\beta)-L_n(\beta) = -\tau_n'(\beta)$ (solid) and plaquette susceptibility $\chi_n(\beta) = \rho_n'(\beta) = \rho_n(\beta)\sigma_n(\beta)$ (dashed) for $n=0,1,2$.}
+\label{fig:sites}
+\end{figure}
+
+\section{Entire-Function Integer-Order Series Interface and Remainder-Enclosure Soundness}
+\label{sec:series}
+
+Version~1's Section~7 stated summability of $I_n(x) = \sum_{k=0}^\infty \frac{(x/2)^{n+2k}}{k!(n+k)!}$ for $x \ge 0$, while invoking termwise differentiation on an open ball $|y| < x+1$ containing negative arguments $y$. We resolve this scope mismatch cleanly by working on all $y \in \R$ from the start: for every $n \in \N$ and $R > 0$, every $y \in [-R, R]$ satisfies
+\[
+\left|\frac{(y/2)^{n+2k}}{k!\,(n+k)!}\right| \le \frac{(R/2)^n}{n!}\,\frac{(R^2/4)^k}{k!},
+\]
+so by the Weierstrass $M$-test the power series defines an entire function $I_n : \R \to \R$ whose series and termwise derivative series converge absolutely and uniformly on every compact interval $[-R, R]$.
+
+At the finite partial-sum level $S_{n,K}(x) := \sum_{k=0}^{K-1} t_{n,k}(x)$ with $t_{n,k}(x) := \frac{(x/2)^{n+2k}}{k!(n+k)!}$ and formal termwise derivative $S'_{n,K}(x) := \sum_{k=0}^{K-1} \frac{n+2k}{x}\,t_{n,k}(x)$, we prove \emph{zero-boundary-error} finite identities holding in every ordered field $F$ for \emph{all} $x \neq 0$ (positive or negative!) and every $K \in \N$:
+\begin{align}
+S_{n,K+1}(x) - S_{n+2,K}(x) &= \frac{2(n+1)}{x}\,S_{n+1,K+1}(x), \label{eq:psum-rec}\\
+S'_{n,K+1}(x) - \frac{n}{x}\,S_{n,K+1}(x) &= S_{n+1,K}(x), \label{eq:psum-deriv}
+\end{align}
+and for all $x > 0$, $S_{n+1,K}(x) \le \frac{x}{2(n+1)} S_{n,K}(x)$ with strict inequality for all $K \ge 2$ (Lean declarations~28--30 of Table~\ref{tab:lean-map}). Passing to $K \to \infty$ by uniform convergence on $[-R,R]$ immediately recovers the exact infinite-series recurrence, derivative identity $I_n'(x) = I_{n+1}(x) + (n/x)I_n(x)$, and Lemma~\ref{lem:small-x}(i) on all of $\R\setminus\{0\}$.
+
+Finally, we formally machine-check both the soundness of the corrected geometric remainder majorant from Version~1 Remark~5.1 and the exact algebraic diagnosis of the superseded Run~1 defect (declarations~27 and~31 of Table~\ref{tab:lean-map}): for any $x \neq 0$, the term ratio $q_k(n,x) = \frac{(x/2)^2}{(k+1)(n+k+1)}$ is strictly decreasing in $k$, and whenever $0 \le q < 1$ and $t_j \le t_0 q^j$ for all $j$, every finite remainder satisfies
+\[
+\sum_{j=0}^{M-1} t_j \le \frac{t_0}{1-q},
+\qquad\text{whereas}\qquad
+\frac{t_0}{1-q} - \frac{t_0 q}{1-q} = t_0,
+\]
+explaining algebraically why the superseded majorant $t_K q/(1-q)$ omitted exactly the first excluded term $t_K$.
+
+\section{Formalization Boundary, Verification Architecture, and Reproducibility}
+\label{sec:verification}
+
+To preserve strict epistemic transparency, we state the exact boundary between what is kernel-checked in standalone zero-Mathlib Lean~4.36.0 and what is proved in prose or verified in exact zero-float Python/SymPy:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Standalone zero-Mathlib Lean~4.36.0 kernel (\texttt{lean/OneAmosThreeSites.lean}, 34 audited theorems):} compiles cleanly with \texttt{lean -DwarningAsError=true} (zero Mathlib, zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}); \texttt{lean/AuditAxioms.lean} confirms that all 34 theorems depend strictly on \texttt{[propext, Classical.choice, Quot.sound]}. Every ordered-field algebraic identity, bidirectional calibration equivalence, Site~1 quadratic and $N$-step telescoping floor, Site~2 unit-step and telescoping identity, Site~3 Riccati--slack unification, $\arsinh$ reciprocal identity, four-barrier ordering $V<L^*<U^*<A$, representation-convexity ratio bound, Riccati defects for $U_\nu^*$ and $L_\nu^*$, global and small-$x$ slack identities, midpoint log-convexity Cauchy--Schwarz core, finite partial-sum recurrence/derivative/ratio-upper identities (for all $x\neq 0$), remainder-majorant soundness, monotone-box soundness, and both Pythagorean rational witnesses across all three sites are machine-checked (Table~\ref{tab:lean-map}).
+\item \textbf{Prose analytic layer (Sections~\ref{sec:closure}--\ref{sec:series}):} real completeness, existence of square roots, Weierstrass $M$-test limit passage $K\to\infty$ for $I_\nu$, continuity/first-touch ODE comparison in Theorem~\ref{thm:unconditional}, midpoint-to-continuous convexity of $\log D(u,v)$ in Theorem~\ref{thm:four-corner}, and strict monotonicity of $\log$/$\arsinh$ in \eqref{eq:tau-sandwich}--\eqref{eq:tau-convex} are proved in full in prose and are not re-formalized inside the zero-Mathlib kernel.
+\item \textbf{AST-audited zero-float exact Python/SymPy suite (\texttt{src/}, \texttt{tests/}):} \texttt{src/ast\_zero\_float\_audit.py} inspects every AST node in \texttt{src/} and \texttt{tests/} and verifies 0 floating-point literals and 0 floating-point calls/imports. \texttt{src/exact\_verify.py} runs 7 independent exact suites (11 symbolic SymPy identities with residual~0; 2 Pythagorean rational witnesses; 3 four-corner continuous rectangles + exact refutation of Version~1's $2.5\times 10^{-7}$ diagnostic bound; 289 zero-gap continuous monotone rational boxes covering $(0,14]$; 65 v1 grid checkpoints + Remark~5.1 remainder gap; 30 Site~3 lattice-gauge points; 240 partial-sum checks on positive and negative rational $x$), verified by 8/8 passing \texttt{pytest -W error} tests.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Complete theorem-to-artifact map for the 34 standalone zero-Mathlib Lean~4.36.0 theorems in \texttt{lean/OneAmosThreeSites.lean} (all audited strictly within \texttt{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:lean-map}
+\footnotesize
+\begin{tabular}{@{}cll@{}}
+\toprule
+\# & Lean~4.36.0 Declaration & Paper Reference \\
+\midrule
+1--7 & \texttt{amosRHS\_pos}, \texttt{amosRHS\_lt\_one}, \texttt{amos\_exact\_calibration}, & Theorem~\ref{thm:engine} (Sec.~\ref{sec:engine}) \\
+     & \texttt{slack\_rationalized\_identity}, \texttt{amos\_calibration\_iff}, & \\
+     & \texttt{amos\_smallness}, \texttt{slack\_gap\_upper\_bound} & \\
+8--11 & \texttt{phi\_step\_exact\_quadratic}, \texttt{phi\_step\_quantitative\_floor}, & Theorem~\ref{thm:site1} (Site~1) \\
+      & \texttt{phi\_step\_strict\_at\_boundary}, \texttt{phi\_step\_telescoping\_floor} & \\
+12--15 & \texttt{unit\_step\_slack\_identity}, \texttt{unit\_step\_iff\_amos}, & Theorem~\ref{thm:site2} (Site~2) \\
+       & \texttt{logderiv\_unit\_step\_increase}, \texttt{logderiv\_multistep\_telescope} & \\
+16--21 & \texttt{riccati\_slack\_unification}, \texttt{plaquette\_susceptibility\_pos}, & Theorem~\ref{thm:site3} (Site~3) \\
+       & \texttt{site2\_site3\_unification}, \texttt{amos\_reciprocal\_arsinh\_identity}, & \\
+       & \texttt{string\_tension\_sandwich\_algebra}, \texttt{string\_tension\_convexity\_increment} & \\
+22--26 & \texttt{riccati\_defect\_Ustar\_pos}, \texttt{riccati\_defect\_Lstar\_neg}, & Theorems~\ref{thm:unconditional}, \ref{thm:four-corner} \\
+       & \texttt{slack\_lower\_envelope\_identity}, \texttt{small\_x\_series\_slack\_identity}, & \\
+       & \texttt{cauchy\_schwarz\_log\_convexity\_core} & \\
+27--32 & \texttt{bessel\_term\_ratio\_decreasing}, \texttt{bessel\_partial\_sum\_recurrence}, & Section~\ref{sec:series} \\
+       & \texttt{bessel\_partial\_sum\_deriv\_identity}, \texttt{bessel\_partial\_sum\_ratio\_upper}, & \& Sec.~\ref{sec:slack} \\
+       & \texttt{remainder\_majorant\_soundness}, \texttt{monotone\_interval\_box\_soundness} & \\
+33--34 & \texttt{witness\_nu1\_x2\_all\_three\_sites}, \texttt{witness\_nu3\_x12\_all\_three\_sites} & Section~\ref{sec:witnesses} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Public MIT repository and clean-clone reproduction.}
+All Lean~4.36.0 sources, exact zero-float Python/SymPy scripts, pytest suites, figure scripts, LaTeX source, and CI workflows are archived under the MIT license at
+\[
+\text{\url{https://github.com/lluiseriksson/one-amos-three-sites-v2}} \qquad (\text{release tag \texttt{v1.0.0}}).
+\]
+From a clean clone, the entire verification pipeline reproduces in under 15~seconds via:
+{\small
+\begin{verbatim}
+cd lean
+lean -DwarningAsError=true -o OneAmosThreeSites.olean OneAmosThreeSites.lean
+LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
+cd ..
+python src/ast_zero_float_audit.py
+python src/exact_verify.py
+pytest -W error -v
+\end{verbatim}
+}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Version~2 of \textsc{ARR-2026-6DP8SDRZ678H9AY9} completes the unification of the Amos bound across all three lattice-gauge consumer sites. Rather than leaving \texttt{AmosBound} as an unproved hypothesis and Site~3 as an unformalized external script, we have shown that one calibration-slack functional $\sigma(\nu,x,r)$ simultaneously governs the exact positive-quadratic $\phi$-step and telescoping floor at Site~1, the exact log-derivative increment at Site~2, and the plaquette susceptibility, string-tension coupling decay, $\arsinh$ two-sided sandwich, and representation-convexity bounds at Site~3. Discharging the real-order Amos--Segura bounds self-containedly and proving the Four-Corner Global Slack Floor Theorem via joint log-concavity in $(\log(\nu+\tfrac{1}{2}),\log x)$ closes Version~1's continuous coverage gap and refutes its erroneous $(100,0.01)$ diagnostic bound, backed by 34 standalone zero-Mathlib Lean~4.36.0 theorems and an AST-audited zero-float verification suite.
+
+\begin{thebibliography}{9}
+
+\bibitem{Amos1974}
+D.~E.~Amos,
+\emph{Computation of modified Bessel functions and their ratios},
+Math.\ Comp.\ \textbf{28} (1974), 239--251.
+
+\bibitem{Segura2011}
+J.~Segura,
+\emph{Bounds for ratios of modified Bessel functions and associated Tur\'an-type inequalities},
+J.\ Math.\ Anal.\ Appl.\ \textbf{374} (2011), 516--528.
+
+\bibitem{HornikGruen2013}
+K.~Hornik and B.~Gr\"un,
+\emph{Amos-type bounds for modified Bessel function ratios},
+J.\ Math.\ Anal.\ Appl.\ \textbf{408} (2013), 91--101.
+
+\bibitem{RuizAntolinSegura2016}
+D.~Ruiz-Antol\'in and J.~Segura,
+\emph{A new type of sharp bounds for ratios of modified Bessel functions},
+J.\ Math.\ Anal.\ Appl.\ \textbf{443} (2016), 1232--1246.
+
+\bibitem{DLMF}
+F.~W.~J.~Olver et al.\ (eds.),
+\emph{NIST Digital Library of Mathematical Functions},
+\url{https://dlmf.nist.gov/}, Chapter~10.
+
+\bibitem{ErikssonDualBarrier}
+L.~Eriksson,
+\emph{A Dual-Barrier Proof and Standalone Lean~4 Formalization of the Two-Sided Amos Bounds and Unconditional Consumers for Modified Bessel Function Ratios},
+AIRR.SCIENCE record \textsc{ARR-2026-17K7KRR6NH9ZVAEJ},
+\url{https://airr.science/papers/ARR-2026-17K7KRR6NH9ZVAEJ/}.
+
+\bibitem{ErikssonRecurrenceFH}
+L.~Eriksson,
+\emph{Exact Recurrence--Amos Calibration, Quantitative Unit-Step Order-Monotonicity of $(\log I_\nu)'$, and Two-Sided Feynman--Hellmann Coupling Bounds for Two-Dimensional Lattice Gauge Theories},
+AIRR.SCIENCE record \textsc{ARR-2026-5PXDYNR2ER89HTQG},
+\url{https://airr.science/papers/ARR-2026-5PXDYNR2ER89HTQG/}.
+
+\bibitem{ErikssonWeightedTuran}
+L.~Eriksson,
+\emph{A Weighted Tur\'an-Type Monotonicity Lemma for Modified Bessel Functions via the Calibrated Amos Bound, with an Application to the Ordering of a Surface Expansion in Two-Dimensional Lattice Gauge Theory},
+AIRR.SCIENCE record \textsc{ARR-2026-72G1SSCNNG8YDVC2},
+\url{https://airr.science/papers/ARR-2026-72G1SSCNNG8YDVC2/}.
+
+\bibitem{ErikssonVonMises}
+L.~Eriksson,
+\emph{Ratio Monotonicity for a Killed von Mises Bridge: Exact Bridge Structure, Sharp $\mathrm{TP}_2$ Threshold, Certified Negative Couplings, Single-Bessel Reduction, and a Two-Scale Closure Map},
+AIRR.SCIENCE record \textsc{ARR-2026-1FPFA1TSMY9M3T9S},
+\url{https://airr.science/papers/ARR-2026-1FPFA1TSMY9M3T9S/}.
+
+\end{thebibliography}
+
+\end{document}

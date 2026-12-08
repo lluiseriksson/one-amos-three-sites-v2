@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+lean/*.olean
+lean/audit_axioms.log
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/paper.pdf

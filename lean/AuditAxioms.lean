@@ -1,0 +1,38 @@
+import OneAmosThreeSites
+
+open OneAmosThreeSites
+
+#print axioms amosRHS_pos
+#print axioms amosRHS_lt_one
+#print axioms amos_exact_calibration
+#print axioms slack_rationalized_identity
+#print axioms amos_calibration_iff
+#print axioms amos_smallness
+#print axioms slack_gap_upper_bound
+#print axioms phi_step_exact_quadratic
+#print axioms phi_step_quantitative_floor
+#print axioms phi_step_strict_at_boundary
+#print axioms phi_step_telescoping_floor
+#print axioms unit_step_slack_identity
+#print axioms unit_step_iff_amos
+#print axioms logderiv_unit_step_increase
+#print axioms logderiv_multistep_telescope
+#print axioms riccati_slack_unification
+#print axioms plaquette_susceptibility_pos
+#print axioms site2_site3_unification
+#print axioms amos_reciprocal_arsinh_identity
+#print axioms string_tension_sandwich_algebra
+#print axioms string_tension_convexity_increment
+#print axioms riccati_defect_Ustar_pos
+#print axioms riccati_defect_Lstar_neg
+#print axioms slack_lower_envelope_identity
+#print axioms small_x_series_slack_identity
+#print axioms cauchy_schwarz_log_convexity_core
+#print axioms bessel_term_ratio_decreasing
+#print axioms bessel_partial_sum_recurrence
+#print axioms bessel_partial_sum_deriv_identity
+#print axioms bessel_partial_sum_ratio_upper
+#print axioms remainder_majorant_soundness
+#print axioms monotone_interval_box_soundness
+#print axioms witness_nu1_x2_all_three_sites
+#print axioms witness_nu3_x12_all_three_sites
