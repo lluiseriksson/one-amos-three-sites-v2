@@ -55,7 +55,7 @@ Ratios $\rho_\nu(x) := I_{\nu+1}(x)/I_\nu(x)$ of modified Bessel functions of th
 \section{Introduction and Relation to Version~1 and Companion Records}
 \label{sec:intro}
 
-Exact character and surface expansions in two-dimensional lattice gauge theory (2D LGT) reduce fundamental thermodynamic observables to consecutive ratios $\rho_\nu(x) := I_{\nu+1}(x)/I_\nu(x) \in (0,1)$ of modified Bessel functions of the first kind ($x>0$, $\nu \ge 0$). For 2D $U(1)$ Wilson LGT at coupling $\beta>0$, the mean plaquette is $P_{U(1)}(\beta)=\rho_0(\beta)$ and the charge-$q$ string tension is $\alpha_q^{U(1)}(\beta)=-\log(I_q(\beta)/I_0(\beta))=\sum_{n=0}^{q-1}(-\log\rho_n(\beta))$; for 2D $SU(2)$ Wilson LGT, the fundamental plaquette is $P_{SU(2)}(\beta)=\rho_1(\beta)$ and the spin-$j$ string tension ($j\in\frac{1}{2}\N_{\ge 1}$) is $\alpha_j^{SU(2)}(\beta)=\log(2j+1)+\sum_{n=1}^{2j}(-\log\rho_n(\beta))$. Across these expansions, the central analytical inequality is the Amos upper bound \cite{Amos1974,Segura2011,RuizAntolinSegura2016}
+Exact character and surface expansions in two-dimensional lattice gauge theory (2D LGT) reduce fundamental thermodynamic observables to consecutive ratios $\rho_\nu(x) := I_{\nu+1}(x)/I_\nu(x) \in (0,1)$ of modified Bessel functions of the first kind ($x>0$, $\nu \ge 0$). For 2D $U(1)$ Wilson LGT at coupling $\beta>0$, the mean plaquette is $P_{U(1)}(\beta)=\rho_0(\beta)$ and the charge-$q$ ($q\in\N_{\ge 1}$) string tension is $\alpha_q^{U(1)}(\beta)=-\log(I_q(\beta)/I_0(\beta))=\sum_{n=0}^{q-1}(-\log\rho_n(\beta))$. For 2D $SU(2)$ Wilson LGT with character coefficients $c_j(\beta)=\int_{SU(2)}\chi_j(U)\,e^{(\beta/2)\operatorname{Tr} U}\,dU = \frac{2(2j+1)}{\beta}I_{2j+1}(\beta)$, the dimension factor $d_j=2j+1$ cancels in the normalized Wilson loop $c_j(\beta)/(d_j c_0(\beta)) = I_{2j+1}(\beta)/I_1(\beta)$, so the fundamental plaquette is $P_{SU(2)}(\beta)=\rho_1(\beta)$ and the spin-$j$ ($j\in\frac{1}{2}\N_{\ge 1}$) string tension is $\alpha_j^{SU(2)}(\beta)=-\log(I_{2j+1}(\beta)/I_1(\beta))=\sum_{n=1}^{2j}(-\log\rho_n(\beta))$. Across these expansions, the central analytical inequality is the Amos upper bound \cite{Amos1974,Segura2011,RuizAntolinSegura2016}
 \begin{equation}\label{eq:amos}
 \rho_\nu(x) < A(\nu,x) := \frac{x}{\nu+\tfrac{1}{2}+\sqrt{(\nu+\tfrac{1}{2})^2+x^2}} \qquad (\nu \ge 0,\; x > 0).
 \end{equation}
@@ -145,11 +145,11 @@ and let $\sigma_m := \sigma(m,b,R_1) = (R_1^{-1}-R_1) - (2m+1)/b$. Then:
 \begin{equation}\label{eq:phi-quad}
 \phi_{m+1} - \phi_m = 2\,\sigma_m^2 + 4\!\left(R_1 + \frac{m-1}{b}\right)\sigma_m + \frac{2(2m+1)}{b^2}.
 \end{equation}
-\item \textup{(Quantitative floor under \texttt{AmosBound})} If $\operatorname{AmosBound}(m,b,s,R_1)$ holds, then
+\item \textup{(Quantitative floor under \texttt{AmosBound})} If $s > 0$ satisfies $s^2 = (m+\tfrac{1}{2})^2 + b^2$ and $\operatorname{AmosBound}(m,b,s,R_1)$ holds, then
 \begin{equation}\label{eq:phi-floor}
 \phi_{m+1} - \phi_m > \frac{2(2m+1)}{b^2} > 0.
 \end{equation}
-\item \textup{(Strictness at the Amos boundary)} Even when $R_1 = A(m,b)$ ($\sigma_m=0$), $\phi_{m+1} - \phi_m = \dfrac{2(2m+1)}{b^2} > 0$.
+\item \textup{(Strictness at the Amos boundary)} For $s > 0$ with $s^2 = (m+\tfrac{1}{2})^2 + b^2$, even when $R_1 = A(m,b)$ ($\sigma_m=0$), $\phi_{m+1} - \phi_m = \dfrac{2(2m+1)}{b^2} > 0$.
 \item \textup{(Multi-step telescoping floor)} If a sequence $(\phi_{m+j})_{j=0}^N$ satisfies \eqref{eq:phi-floor} at orders $m+j$ ($0 \le j < N$, $N \ge 1$), then
 \begin{equation}\label{eq:phi-telescope}
 \phi_{m+N} - \phi_m > \frac{2N(2m+N)}{b^2} = \frac{2\bigl((m+N)^2 - m^2\bigr)}{b^2}.
@@ -193,8 +193,14 @@ Compared to Version~1's factorization $\delta_\phi = (u+u^{-1}-3/b)\sigma_m + (2
 Let $\nu \ge 0$, $x>0$, $I_0, I_1 > 0$, $I_2 \in F$ satisfy the three-term recurrence $I_0 - I_2 = \frac{2(\nu+1)}{x} I_1$, and set $r_0 := I_1/I_0$, $r_1 := I_2/I_1$, $L_\nu := r_0 + \nu/x$, and $L_{\nu+1} := r_1 + (\nu+1)/x$. Then:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
 \item $L_{\nu+1} - L_\nu = \dfrac{1}{x} - (r_0 - r_1) = \sigma(\nu,x,r_0)$ identically (positivity of $I_2$ is not needed).
-\item $r_0 - r_1 < \dfrac{1}{x} \iff L_\nu < L_{\nu+1} \iff \operatorname{AmosBound}(\nu,x,s,r_0)$.
-\item Across $k \ge 1$ consecutive orders, $L_{\nu+k} - L_\nu = \sum_{j=0}^{k-1} \sigma(\nu+j,x,r_j) > 0$.
+\item For any $s > 0$ satisfying $s^2 = (\nu+\tfrac{1}{2})^2 + x^2$,
+\[
+r_0 - r_1 < \frac{1}{x} \iff L_\nu < L_{\nu+1} \iff \operatorname{AmosBound}(\nu,x,s,r_0).
+\]
+\item \textup{(Multi-step telescoping)} Let $k \in \N_{\ge 1}$, and let $(I_j)_{j=0}^{k+1} \subset F$ satisfy $I_j > 0$ for all $0 \le j \le k$, the three-term recurrence $I_j - I_{j+2} = \frac{2(\nu+j+1)}{x}I_{j+1}$, and $\operatorname{AmosBound}(\nu+j, x, s_j, r_j)$ for each $0 \le j < k$, where $r_j := I_{j+1}/I_j$, $L_{\nu+j} := r_j + (\nu+j)/x$, and $s_j > 0$ satisfies $s_j^2 = (\nu+j+\tfrac{1}{2})^2 + x^2$. Then
+\[
+L_{\nu+k} - L_\nu = \sum_{j=0}^{k-1} \sigma(\nu+j,x,r_j) > 0.
+\]
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -213,12 +219,12 @@ Version~1 left Site~3 as an unformalized external numerical script. Here we prom
 \label{thm:site3}
 Let $\nu \ge 0$, $\beta > 0$, $a := \nu+\tfrac{1}{2}$, and let $r > 0$, $r' \in F$ satisfy the Riccati relation $r' = 1 - \frac{2\nu+1}{\beta}r - r^2$.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
-\item \textup{(Riccati--slack factorization)} $r' = r\,\sigma(\nu,\beta,r)$ identically. Consequently, under $\operatorname{AmosBound}(\nu,\beta,s,r)$, the plaquette susceptibility is strictly positive ($\chi = r' > 0$) and the negative string-tension derivative satisfies $-\tau' := r'/r = \sigma(\nu,\beta,r) > 0$.
-\item \textup{(Site~2 / Site~3 exact unification)} If in addition $r = I_1/I_0$ and $I_0 - I_2 = \frac{2(\nu+1)}{\beta}I_1$, then
+\item \textup{(Riccati--slack factorization)} $r' = r\,\sigma(\nu,\beta,r)$ identically. Consequently, if $s > 0$ satisfies $s^2 = (\nu+\tfrac{1}{2})^2 + \beta^2$ and $\operatorname{AmosBound}(\nu,\beta,s,r)$ holds, then the plaquette susceptibility is strictly positive ($\chi = r' > 0$) and the negative string-tension derivative satisfies $-\tau' := r'/r = \sigma(\nu,\beta,r) > 0$.
+\item \textup{(Site~2 / Site~3 exact unification)} If in addition $I_0, I_1 > 0$, $I_2 \in F$, $r = I_1/I_0$, and $I_0 - I_2 = \frac{2(\nu+1)}{\beta}I_1$, then
 \begin{equation}\label{eq:site23}
 \frac{r'}{r} = \left(\frac{I_2}{I_1} + \frac{\nu+1}{\beta}\right) - \left(\frac{I_1}{I_0} + \frac{\nu}{\beta}\right) = \sigma(\nu,\beta,r).
 \end{equation}
-In particular, for genuine Bessel ratios, $-\tau_\nu'(\beta) = (\log I_{\nu+1})'(\beta) - (\log I_\nu)'(\beta) = \sigma(\nu,\beta,\rho_\nu(\beta)) > 0$, so every 2D $U(1)$ charge-$q$ string tension $\alpha_q^{U(1)}(\beta) = \sum_{n=0}^{q-1}\tau_n(\beta)$ and every 2D $SU(2)$ spin-$j$ string tension $\alpha_j^{SU(2)}(\beta) = \log(2j+1) + \sum_{n=1}^{2j}\tau_n(\beta)$ is strictly decreasing in $\beta$ with exact derivative $-\sum \sigma_n(\beta)$.
+In particular, for genuine Bessel ratios, $-\tau_\nu'(\beta) = (\log I_{\nu+1})'(\beta) - (\log I_\nu)'(\beta) = \sigma(\nu,\beta,\rho_\nu(\beta)) > 0$, so every 2D $U(1)$ charge-$q$ string tension $\alpha_q^{U(1)}(\beta) = \sum_{n=0}^{q-1}\tau_n(\beta)$ ($q \ge 1$) and every 2D $SU(2)$ spin-$j$ string tension $\alpha_j^{SU(2)}(\beta) = \sum_{n=1}^{2j}\tau_n(\beta)$ ($j \in \tfrac{1}{2}\N_{\ge 1}$) is strictly decreasing in $\beta$ with exact derivative $-\sum \sigma_n(\beta)$.
 \item \textup{(Exact $\arsinh$ and four-barrier string-tension sandwich)} Let
 \begin{align*}
 V_\nu(\beta) &:= \frac{\beta}{\nu+1+\sqrt{(\nu+1)^2+\beta^2}},
@@ -230,10 +236,11 @@ Then $V_\nu(\beta) < L_\nu^*(\beta) < U_\nu^*(\beta) < A(\nu,\beta)$ holds stric
 \begin{equation}\label{eq:tau-sandwich}
 \arsinh\!\left(\frac{\nu+\tfrac{1}{2}}{\beta}\right) < -\log U_\nu^*(\beta) < \tau_\nu(\beta) < -\log L_\nu^*(\beta) < \arsinh\!\left(\frac{\nu+1}{\beta}\right).
 \end{equation}
-\item \textup{(Representation convexity)} Under the two-sided unit-step strip $0 < \rho_\nu(\beta) - \rho_{\nu+1}(\beta) < 1/\beta$, the ratio $\rho_\nu/\rho_{\nu+1}$ satisfies $1 < \rho_\nu(\beta)/\rho_{\nu+1}(\beta) < 1 + (\beta\rho_{\nu+1}(\beta))^{-1}$, hence using $\log(1+t) < t$ ($t>0$),
+\item \textup{(Representation convexity)} Since $\tau_n(\beta) = \alpha_{n+1}^{U(1)}(\beta) - \alpha_n^{U(1)}(\beta)$ (and for $n \ge 1$, $\tau_n(\beta) = \alpha_{(n+1)/2}^{SU(2)}(\beta) - \alpha_{n/2}^{SU(2)}(\beta)$) is the discrete first difference of the cumulative string tension, the second discrete difference equals $\tau_{n+1}(\beta) - \tau_n(\beta)$. Under the two-sided unit-step strip $0 < \rho_\nu(\beta) - \rho_{\nu+1}(\beta) < 1/\beta$, the ratio $\rho_\nu/\rho_{\nu+1}$ satisfies $1 < \rho_\nu(\beta)/\rho_{\nu+1}(\beta) < 1 + (\beta\rho_{\nu+1}(\beta))^{-1}$, hence using $\log(1+t) < t$ ($t>0$),
 \begin{equation}\label{eq:tau-convex}
-0 < \tau_{\nu+1}(\beta) - \tau_\nu(\beta) = \log\frac{\rho_\nu(\beta)}{\rho_{\nu+1}(\beta)} < \frac{1}{\beta\,\rho_{\nu+1}(\beta)}.
+0 < \tau_{\nu+1}(\beta) - \tau_\nu(\beta) = \log\frac{\rho_\nu(\beta)}{\rho_{\nu+1}(\beta)} < \frac{1}{\beta\,\rho_{\nu+1}(\beta)},
 \end{equation}
+establishing strict discrete convexity of the cumulative string tension in representation index with an explicit upper bound.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -285,15 +292,17 @@ In \texttt{OneAmosThreeSites.lean}, the abstract ordered-field theorems of Secti
 
 To discharge Version~1's unproved Amos hypothesis while keeping this paper fully self-contained (see~\cite{ErikssonDualBarrier} for the dual $\psi$-barrier integer-order formalization and~\cite{ErikssonRecurrenceFH} for the complete $B_{a,\beta}$ classification), we give a compact, completely self-contained proof of $V_\nu < L_\nu^* < \rho_\nu < U_\nu^* < A_\nu$ for all real $\nu \ge 0$ and all $x > 0$.
 
-For real $\nu \ge 0$ and $x > 0$, define $I_\nu(x) := \sum_{k=0}^\infty \frac{(x/2)^{\nu+2k}}{k!\,\Gamma(\nu+1+k)}$. Since $\Gamma(\nu+1+k) = (\nu+1)_k\,\Gamma(\nu+1) \ge k!\,\Gamma(\nu+1)$, the series converges absolutely and uniformly on compact subsets of $(0,\infty)$, is $C^\infty$ and strictly positive, and satisfies the exact identities (proved termwise in \cite[10.29]{DLMF}, and formalized at finite partial-sum level for integer orders in Section~\ref{sec:series}):
+For real $\nu \ge 0$ and $x > 0$, define $I_\nu(x) := \sum_{k=0}^\infty \frac{(x/2)^{\nu+2k}}{k!\,\Gamma(\nu+1+k)}$. Since $\Gamma(\nu+1+k) = (\nu+1)_k\,\Gamma(\nu+1) \ge k!\,\Gamma(\nu+1)$, the series converges absolutely and uniformly on compact subsets of $[0,\infty)\times(0,\infty)$, so $(\nu,x) \mapsto I_\nu(x)$ and $(\nu,x) \mapsto \rho_\nu(x)$ are jointly continuous on $[0,\infty)\times(0,\infty)$, $C^\infty$ in $x>0$, and strictly positive. Termwise differentiation and index shifting (using only orders $\nu, \nu+1, \nu+2 \ge 0$, avoiding $\nu-1$ at $\nu=0$; cf.~\cite[10.29]{DLMF} and the integer-order finite partial-sum identities of Section~\ref{sec:series}) give
 \[
-I_{\nu-1}(x) - I_{\nu+1}(x) = \frac{2\nu}{x} I_\nu(x),
+I_\nu(x) - I_{\nu+2}(x) = \frac{2(\nu+1)}{x} I_{\nu+1}(x),
 \qquad
-I_\nu'(x) = I_{\nu+1}(x) + \frac{\nu}{x} I_\nu(x) = I_{\nu-1}(x) - \frac{\nu}{x} I_\nu(x).
+I_\nu'(x) = I_{\nu+1}(x) + \frac{\nu}{x} I_\nu(x),
+\qquad
+I_{\nu+1}'(x) = I_\nu(x) - \frac{\nu+1}{x} I_{\nu+1}(x).
 \]
-Differentiating $\rho_\nu(x) = I_{\nu+1}(x)/I_\nu(x)$ gives the exact Riccati equation
+Differentiating $\rho_\nu(x) = I_{\nu+1}(x)/I_\nu(x)$ yields the exact Riccati equation
 \begin{equation}\label{eq:riccati}
-\rho_\nu'(x) = \frac{I_{\nu+1}' I_\nu - I_{\nu+1} I_\nu'}{I_\nu^2} = 1 - \frac{2\nu+1}{x}\,\rho_\nu(x) - \rho_\nu(x)^2 = 1 - \frac{2a}{x}\,\rho_\nu(x) - \rho_\nu(x)^2,
+\rho_\nu'(x) = \frac{\bigl(I_\nu - \tfrac{\nu+1}{x}I_{\nu+1}\bigr)I_\nu - I_{\nu+1}\bigl(I_{\nu+1} + \tfrac{\nu}{x}I_\nu\bigr)}{I_\nu^2} = 1 - \frac{2\nu+1}{x}\,\rho_\nu(x) - \rho_\nu(x)^2 = 1 - \frac{2a}{x}\,\rho_\nu(x) - \rho_\nu(x)^2,
 \end{equation}
 where $a := \nu+\tfrac{1}{2} \ge \tfrac{1}{2}$.
 
@@ -371,7 +380,7 @@ Then:
 &\le \bigl(p(z_1)+q(z_1)\bigr)\bigl(p(z_2)+q(z_2)\bigr),
 \end{align*}
 so $p+q$ is log-convex, as is $p^\alpha$ for any $\alpha>0$. Since every exponential $e^{\alpha u+\beta v}$ is log-affine (hence log-convex), both $e^{2u}+e^{2v}$ and $e^{2u}+e^u+e^{2v}$ are jointly log-convex in $(u,v)$, hence so are their square roots $S_0 = (e^{2u}+e^{2v})^{1/2}$ and $S_1 = (e^{2u}+e^u+e^{2v})^{1/2}$. Therefore each denominator factor $e^u+S_0$, $e^u+S_1$, and $S_0+S_1$ is jointly log-convex in $(u,v)$, and their product $D(u,v) = (e^u+S_0)(e^u+S_1)(S_0+S_1)$ has a jointly convex logarithm $\log D(u,v)$. Thus $\log f_{\mathrm{lb}}(e^u-\tfrac{1}{2}, e^v) = u + v - \log D(u,v)$ is jointly concave on $\R^2$.
-(iii) The rectangle $[\nu_1,\nu_2]\times[x_1,x_2]$ maps bijectively under $(\nu,x)\mapsto(\log(\nu+\tfrac{1}{2}),\log x)$ onto the compact convex rectangle $R = [\log(\nu_1+\tfrac{1}{2}),\log(\nu_2+\tfrac{1}{2})]\times[\log x_1,\log x_2] \subset \R^2$. Every concave function on a compact convex polygon attains its minimum at an extreme point (one of the four vertices of $R$), giving \eqref{eq:four-corner}.
+(iii) The rectangle $[\nu_1,\nu_2]\times[x_1,x_2]$ maps bijectively under $(\nu,x)\mapsto(\log(\nu+\tfrac{1}{2}),\log x)$ onto the compact convex rectangle $R = [\log(\nu_1+\tfrac{1}{2}),\log(\nu_2+\tfrac{1}{2})]\times[\log x_1,\log x_2] \subset \R^2$. Every concave function on a compact convex polygon attains its minimum at an extreme point (one of the four vertices of $R$), so $f_{\mathrm{lb}}(\nu,x) \ge \min_{\text{corners}} f_{\mathrm{lb}}$ throughout $[\nu_1,\nu_2]\times[x_1,x_2]$. Because $(\nu,x) \mapsto \delta_\nu(x) = A(\nu,x) - \rho_\nu(x)$ is jointly continuous on the compact rectangle $[\nu_1,\nu_2]\times[x_1,x_2]$ (Section~\ref{sec:closure}), its infimum is attained at some point $(\nu_*, x_*) \in [\nu_1,\nu_2]\times[x_1,x_2]$, where $\delta_{\nu_*}(x_*) > f_{\mathrm{lb}}(\nu_*, x_*) \ge \min_{\text{corners}} f_{\mathrm{lb}} > 0$, establishing \eqref{eq:four-corner} strictly.
 \end{proof}
 
 \begin{figure}[t]
@@ -423,11 +432,11 @@ Diag.\ $[1,100]\times[0.01,300]$ & $(1, 0.01)$ & $4.233737\times 10^{-4}$ & $8.3
 \end{tabular}
 \end{table}
 
-\paragraph{Independent zero-gap monotone-box certificate on $(0,14]$.}
-In addition to Theorem~\ref{thm:four-corner}'s global analytic proof, we also upgrade Version~1's pointwise grid witness into an independent \emph{zero-gap continuous rational box certificate} covering the entire surface-track interval $x \in (0,14]$ for physical integer orders $n \in \{0,1,2,3,4,5\}$:
+\paragraph{Zero-gap monotone-box rational certificate on $(0,14]$.}
+Complementing Theorem~\ref{thm:four-corner}'s four-corner envelope, we also upgrade Version~1's pointwise grid witness into a \emph{zero-gap continuous rational box certificate} covering the entire surface-track interval $x \in (0,14]$ for physical integer orders $n \in \{0,1,2,3,4,5\}$:
 \begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
 \item On $(0, x_{\mathrm{start}}]$ with $x_{\mathrm{start}} = 1$ ($n=0$) and $x_{\mathrm{start}} = \lfloor\sqrt{2n+1}\rfloor$ ($n \ge 1$), we have $x_{\mathrm{start}}^2 < 2n+2$, so \eqref{eq:small-x-slack} certifies every real $x \in (0, x_{\mathrm{start}}]$ with zero computation.
-\item On $[x_{\mathrm{start}}, 14]$, since both $x \mapsto A(n,x)$ and $x \mapsto \rho_n(x)$ are strictly increasing (Theorem~\ref{thm:site3}(i)), every real $x \in [x_L, x_R]$ satisfies $A(n,x) - \rho_n(x) \ge A_{\mathrm{lo}}(n,x_L) - \rho_{\mathrm{hi}}(n,x_R)$ (formalized in Lean~4 as \texttt{monotone\_interval\_box\_soundness}). Suite~4 of \texttt{src/exact\_verify.py} partitions $[x_{\mathrm{start}}, 14]$ into 289 contiguous rational boxes (including 52 uniform $h=1/4$ boxes each for $n=0$ and $n=1$) and certifies $A_{\mathrm{lo}}(n,x_L) > \rho_{\mathrm{hi}}(n,x_R)$ strictly on every box in exact pure-integer rational arithmetic.
+\item On $[x_{\mathrm{start}}, 14]$, $x \mapsto A(n,x) = \bigl(\frac{n+1/2}{x} + \sqrt{(\frac{n+1/2}{x})^2 + 1}\bigr)^{-1}$ is strictly increasing directly by inspection, and $x \mapsto \rho_n(x)$ is strictly increasing by Theorem~\ref{thm:site3}(i) together with Theorem~\ref{thm:unconditional}. Hence every real $x \in [x_L, x_R]$ satisfies $A(n,x) - \rho_n(x) \ge A_{\mathrm{lo}}(n,x_L) - \rho_{\mathrm{hi}}(n,x_R)$ (formalized in Lean~4 as \texttt{monotone\_interval\_box\_soundness}). Suite~4 of \texttt{src/exact\_verify.py} partitions $[x_{\mathrm{start}}, 14]$ into 289 contiguous rational boxes (including 52 uniform $h=1/4$ boxes each for $n=0$ and $n=1$) and certifies $A_{\mathrm{lo}}(n,x_L) > \rho_{\mathrm{hi}}(n,x_R)$ strictly on every box in exact pure-integer rational arithmetic. (This rational box verification is independent of Theorem~\ref{thm:four-corner}'s four-corner envelope, though it uses monotonicity of $\rho_n$ from Section~\ref{sec:closure}.)
 \end{enumerate}
 
 \begin{figure}[t]
@@ -453,7 +462,7 @@ S'_{n,K+1}(x) - \frac{n}{x}\,S_{n,K+1}(x) &= S_{n+1,K}(x), \label{eq:psum-deriv}
 \end{align}
 and for all $x > 0$, $S_{n+1,K}(x) \le \frac{x}{2(n+1)} S_{n,K}(x)$ with strict inequality for all $K \ge 2$ (Lean declarations~28--30 of Table~\ref{tab:lean-map}). Passing to $K \to \infty$ by uniform convergence on $[-R,R]$ immediately recovers the exact infinite-series recurrence, derivative identity $I_n'(x) = I_{n+1}(x) + (n/x)I_n(x)$, and Lemma~\ref{lem:small-x}(i) on all of $\R\setminus\{0\}$.
 
-Finally, we formally machine-check both the soundness of the corrected geometric remainder majorant from Version~1 Remark~5.1 and the exact algebraic diagnosis of the superseded Run~1 defect (declarations~27 and~31 of Table~\ref{tab:lean-map}): for any $x \neq 0$, the term ratio $q_k(n,x) = \frac{(x/2)^2}{(k+1)(n+k+1)}$ is strictly decreasing in $k$, and whenever $0 \le q < 1$ and $t_j \le t_0 q^j$ for all $j$, every finite remainder satisfies
+Finally, we formally machine-check both the soundness of the corrected geometric remainder majorant from Version~1 Remark~5.1 and the exact algebraic diagnosis of the superseded Run~1 defect (declarations~27 and~31 of Table~\ref{tab:lean-map}): for any $x \neq 0$, the term ratio $q_k(n,x) = \frac{(x/2)^2}{(k+1)(n+k+1)}$ is strictly decreasing in $k$, and whenever $t_0 \ge 0$, $0 \le q < 1$, and $t_j \le t_0 q^j$ for all $j$, every finite remainder satisfies
 \[
 \sum_{j=0}^{M-1} t_j \le \frac{t_0}{1-q},
 \qquad\text{whereas}\qquad
@@ -468,7 +477,7 @@ To preserve strict epistemic transparency, we state the exact boundary between w
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
 \item \textbf{Standalone zero-Mathlib Lean~4.36.0 kernel (\texttt{lean/OneAmosThreeSites.lean}, 34 audited theorems):} compiles cleanly with \texttt{lean -DwarningAsError=true} (zero Mathlib, zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}); \texttt{lean/AuditAxioms.lean} confirms that all 34 theorems depend strictly on \texttt{[propext, Classical.choice, Quot.sound]}. Every ordered-field algebraic identity, bidirectional calibration equivalence, Site~1 quadratic and $N$-step telescoping floor, Site~2 unit-step and telescoping identity, Site~3 Riccati--slack unification, $\arsinh$ reciprocal identity, four-barrier ordering $V<L^*<U^*<A$, representation-convexity ratio bound, Riccati defects for $U_\nu^*$ and $L_\nu^*$, global and small-$x$ slack identities, midpoint log-convexity Cauchy--Schwarz core, finite partial-sum recurrence/derivative/ratio-upper identities (for all $x\neq 0$), remainder-majorant soundness, monotone-box soundness, and both Pythagorean rational witnesses across all three sites are machine-checked (Table~\ref{tab:lean-map}).
 \item \textbf{Prose analytic layer (Sections~\ref{sec:closure}--\ref{sec:series}):} real completeness, existence of square roots, Weierstrass $M$-test limit passage $K\to\infty$ for $I_\nu$, continuity/first-touch ODE comparison in Theorem~\ref{thm:unconditional}, midpoint-to-continuous convexity of $\log D(u,v)$ in Theorem~\ref{thm:four-corner}, and strict monotonicity of $\log$/$\arsinh$ in \eqref{eq:tau-sandwich}--\eqref{eq:tau-convex} are proved in full in prose and are not re-formalized inside the zero-Mathlib kernel.
-\item \textbf{AST-audited zero-float exact Python/SymPy suite (\texttt{src/}, \texttt{tests/}):} \texttt{src/ast\_zero\_float\_audit.py} inspects every AST node in \texttt{src/} and \texttt{tests/} and verifies 0 floating-point literals and 0 floating-point calls/imports. \texttt{src/exact\_verify.py} runs 7 independent exact suites (11 symbolic SymPy identities with residual~0; 2 Pythagorean rational witnesses; 3 four-corner continuous rectangles + exact refutation of Version~1's $2.5\times 10^{-7}$ diagnostic bound; 289 zero-gap continuous monotone rational boxes covering $(0,14]$; 65 v1 grid checkpoints + Remark~5.1 remainder gap; 30 Site~3 lattice-gauge points; 240 partial-sum checks on positive and negative rational $x$), verified by 8/8 passing \texttt{pytest -W error} tests.
+\item \textbf{AST-audited zero-float exact Python/SymPy suite (\texttt{src/}, \texttt{tests/}):} the AST audit script (\texttt{ast\_zero\_float\_audit.py}) inspects every AST node in \texttt{src/} and \texttt{tests/} and verifies 0 floating-point literals and 0 floating-point calls or imports. The exact verifier (\texttt{exact\_verify.py}) runs 7 independent exact suites (11 symbolic SymPy identities with residual~0; 2 Pythagorean rational witnesses; 3 four-corner continuous rectangles + exact refutation of Version~1's $2.5\times 10^{-7}$ diagnostic bound; 289 zero-gap continuous monotone rational boxes covering $(0,14]$; 65 v1 grid checkpoints + Remark~5.1 remainder gap; 30 Site~3 lattice-gauge points; 240 partial-sum checks on positive and negative rational $x$), verified by 8/8 passing \texttt{pytest -W error} tests.
 \end{itemize}
 
 \begin{table}[t]
@@ -504,7 +513,7 @@ To preserve strict epistemic transparency, we state the exact boundary between w
 \paragraph{Public MIT repository and clean-clone reproduction.}
 All Lean~4.36.0 sources, exact zero-float Python/SymPy scripts, pytest suites, figure scripts, LaTeX source, and CI workflows are archived under the MIT license at
 \[
-\text{\url{https://github.com/lluiseriksson/one-amos-three-sites-v2}} \qquad (\text{release tag \texttt{v1.0.0}}).
+\text{\url{https://github.com/lluiseriksson/one-amos-three-sites-v2}} \qquad (\text{release tag \texttt{v1.0.1}}).
 \]
 From a clean clone, the entire verification pipeline reproduces in under 15~seconds via:
 {\small
